@@ -1,0 +1,108 @@
+{
+ "generated": "2026-12-03T16:50:30-0700",
+ "environment": {
+  "python": "3.12.3",
+  "cryptography": "51.0.0",
+  "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700H",
+  "machine": "x86_64"
+ },
+ "retired_at_scenario": {
+  "Ed25519": 1000,
+  "ML-DSA-44": 2000,
+  "sha256": 3000,
+  "ML-DSA-87": null,
+  "sha3_512": null
+ },
+ "quorum": 2,
+ "rows": [
+  {
+   "id": "R1",
+   "check": "initial stamp only, verified at t=500",
+   "expected": "VALID",
+   "observed": "VALID",
+   "pass": true,
+   "detail": "valid; attested times [100]"
+  },
+  {
+   "id": "R2",
+   "check": "after Q-day for Ed25519 (t=1200): signature attested at t=100",
+   "expected": "VALID",
+   "observed": "VALID",
+   "pass": true,
+   "detail": "valid; attested times [100]"
+  },
+  {
+   "id": "R3",
+   "check": "t=2100, ML-DSA-44 retired, never renewed",
+   "expected": "INVALID",
+   "observed": "INVALID",
+   "pass": true,
+   "detail": "step 0: ML-DSA-44 retired at 2000 before it was renewed (next 2100)"
+  },
+  {
+   "id": "R4",
+   "check": "t=2100, timestamp renewal to ML-DSA-87 at t=1500",
+   "expected": "VALID",
+   "observed": "VALID",
+   "pass": true,
+   "detail": "valid; attested times [100, 1500]"
+  },
+  {
+   "id": "R5",
+   "check": "t=3100, SHA-256 retired, no hash renewal",
+   "expected": "INVALID",
+   "observed": "INVALID",
+   "pass": true,
+   "detail": "step 1: sha256 retired at 3000 before it was renewed (next 3100)"
+  },
+  {
+   "id": "R6",
+   "check": "t=3100, hash renewal to SHA3-512 at t=2500",
+   "expected": "VALID",
+   "observed": "VALID",
+   "pass": true,
+   "detail": "valid; attested times [100, 1500, 2500]"
+  },
+  {
+   "id": "R7",
+   "check": "renewal done too late (t=2200, after ML-DSA-44 retired)",
+   "expected": "INVALID",
+   "observed": "INVALID",
+   "pass": true,
+   "detail": "step 0: ML-DSA-44 retired at 2000 before it was renewed (next 2200)"
+  },
+  {
+   "id": "R8",
+   "check": "one byte of the record changed",
+   "expected": "INVALID",
+   "observed": "INVALID",
+   "pass": true,
+   "detail": "step 0 (initial): digest not in the stamped checkpoint"
+  },
+  {
+   "id": "R9",
+   "check": "Q-day forgery with a valid Ed25519 signature, stamped at t=1100",
+   "expected": "INVALID",
+   "observed": "INVALID",
+   "pass": true,
+   "detail": "record first attested at 1100, after Ed25519 was retired (1000)"
+  },
+  {
+   "id": "R10",
+   "check": "back-dated cosignatures from witnesses the operator controls",
+   "expected": "INVALID",
+   "observed": "INVALID",
+   "pass": true,
+   "detail": "step 0 (initial): only 0 trusted witness cosignatures"
+  }
+ ],
+ "sizes_bytes": {
+  "initial": 19782,
+  "timestamp_renewal": 37451,
+  "hash_renewal": 37502,
+  "evidence_record_total": 94739
+ },
+ "pending": "a hash-based archive root (SLH-DSA or LMS) for the case where every lattice scheme is retired together; pyca/cryptography has no SLH-DSA, Go/CIRCL needs the Go 1.27 toolchain",
+ "notes": "Logical time; retirement dates are scenario parameters. The data object is the real Ender-3 bundle; R9 uses a stand-in device key."
+}

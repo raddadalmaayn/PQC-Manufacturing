@@ -1,0 +1,22 @@
+════════════════════════════════════════════════════════════════════════
+ bench.js v2.1.0  session=Smx9j3obh
+ out=~/pqcm-bench/run
+ conditions=C runs=1 cooldown=60000ms pqcm-sameday-baseline
+════════════════════════════════════════════════════════════════════════
+chaincode sha256 verified on all four nodes: 46ae8a9f2cfcac4c...
+chaincode source commit: 540b65fb9d8f289f118ce469d53f96f9a6ba00b8 (chaincode tree dirty: false)
+gateway deadlines (ms): {"evaluate":15000,"endorse":60000,"submit":60000,"commitStatus":300000}
+ledger convergence timeout: 900000 ms
+grpc clients: 1
+setup: config already initialized
+setup: staked Admin
+setup: staked User1
+setup: read target asset Smx9j3obh-READTARGET created
+setup: read target verified, stage=MATERIAL_CERTIFIED, history=1, linkedRatings=1
+
+[C run1] W=1 total=500 run_id=Smx9j3obh-C-r1
+  submitted=500 committed=500 errors=0 invariant=OK
+  height delta: {"org1":500,"org2":500,"org3":500,"org4":500}  peers agree after: h=true hash=true
+  steady window 253073 ms of 264273 ms total
+
+Done. Results under ~/pqcm-bench/run

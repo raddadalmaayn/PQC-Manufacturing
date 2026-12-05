@@ -1,0 +1,85 @@
+diff --git a/orderer/consensus/etcdraft/chain.go b/orderer/consensus/etcdraft/chain.go
+index 88dad1a..acedea3 100644
+--- a/orderer/consensus/etcdraft/chain.go
++++ b/orderer/consensus/etcdraft/chain.go
+@@ -1014,6 +1014,10 @@ func (c *Chain) ordered(msg *orderer.SubmitRequest) (batches [][]*common.Envelop
+ 		return batches, false, nil
+ 	}
+ 	// it is a normal message
++	if pqcmCensors(c.support.ChannelID(), msg.Payload) { // PQCM experiment hook, see pqcm_censor.go
++		c.logger.Warnf("PQCM experiment: leader dropped a marked transaction on channel %s", c.support.ChannelID())
++		return nil, false, nil
++	}
+ 	if msg.LastValidationSeq < seq {
+ 		c.logger.Warnf("Normal message was validated against %d, although current config seq has advanced (%d)", msg.LastValidationSeq, seq)
+ 		if _, err := c.support.ProcessNormalMsg(msg.Payload); err != nil {
+diff --git a/orderer/consensus/etcdraft/pqcm_censor.go b/orderer/consensus/etcdraft/pqcm_censor.go
+new file mode 100644
+index 0000000..739f431
+--- /dev/null
++++ b/orderer/consensus/etcdraft/pqcm_censor.go
+@@ -0,0 +1,26 @@
++// PQCM experiment hook, not part of Hyperledger Fabric (PQC-Manfacturing, RQ1: censorship by the
++// ordering service). A Raft leader silently drops normal transactions that carry a marker.
++//
++// Inactive unless both PQCM_CENSOR_CHANNEL and PQCM_CENSOR_MARKER are set in the orderer's
++// environment. Then, on that channel only, the leader drops every normal (non-config) envelope
++// whose payload contains the marker bytes; chaincode arguments are embedded verbatim in the
++// payload, so a marker in a transaction's arguments is enough. Followers forward transactions to
++// the leader, so the hook acts only while this node leads the channel.
++package etcdraft
++
++import (
++	"bytes"
++	"os"
++
++	"github.com/hyperledger/fabric-protos-go-apiv2/common"
++)
++
++var (
++	pqcmCensorChannel = os.Getenv("PQCM_CENSOR_CHANNEL")
++	pqcmCensorMarker  = []byte(os.Getenv("PQCM_CENSOR_MARKER"))
++)
++
++func pqcmCensors(channel string, env *common.Envelope) bool {
++	return pqcmCensorChannel != "" && len(pqcmCensorMarker) > 0 && channel == pqcmCensorChannel &&
++		env != nil && bytes.Contains(env.Payload, pqcmCensorMarker)
++}
+diff --git a/orderer/consensus/etcdraft/pqcm_censor_test.go b/orderer/consensus/etcdraft/pqcm_censor_test.go
+new file mode 100644
+index 0000000..bc80061
+--- /dev/null
++++ b/orderer/consensus/etcdraft/pqcm_censor_test.go
+@@ -0,0 +1,32 @@
++package etcdraft
++
++import (
++	"testing"
++
++	"github.com/hyperledger/fabric-protos-go-apiv2/common"
++)
++
++func TestPQCMCensors(t *testing.T) {
++	env := &common.Envelope{Payload: []byte("...args: rate PQCM-CENSOR-ME 0.1...")}
++	plain := &common.Envelope{Payload: []byte("...args: rate 0.9...")}
++	cases := []struct {
++		name, channel, marker, on string
++		env                       *common.Envelope
++		want                      bool
++	}{
++		{"inactive by default", "", "", "censorchan", env, false},
++		{"channel only", "censorchan", "", "censorchan", env, false},
++		{"marker only", "", "PQCM-CENSOR-ME", "censorchan", env, false},
++		{"other channel untouched", "censorchan", "PQCM-CENSOR-ME", "amchannel", env, false},
++		{"unmarked transaction kept", "censorchan", "PQCM-CENSOR-ME", "censorchan", plain, false},
++		{"nil envelope", "censorchan", "PQCM-CENSOR-ME", "censorchan", nil, false},
++		{"marked transaction dropped", "censorchan", "PQCM-CENSOR-ME", "censorchan", env, true},
++	}
++	defer func(c string, m []byte) { pqcmCensorChannel, pqcmCensorMarker = c, m }(pqcmCensorChannel, pqcmCensorMarker)
++	for _, tc := range cases {
++		pqcmCensorChannel, pqcmCensorMarker = tc.channel, []byte(tc.marker)
++		if got := pqcmCensors(tc.on, tc.env); got != tc.want {
++			t.Errorf("%s: got %v, want %v", tc.name, got, tc.want)
++		}
++	}
++}

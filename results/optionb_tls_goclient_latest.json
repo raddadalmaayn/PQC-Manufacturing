@@ -1,0 +1,46 @@
+{
+ "go": "go1.27.4",
+ "handshakes": [
+  {
+   "target": "peer0.org1 (D1)",
+   "address": "D1:7051",
+   "client_offer": "go-default",
+   "tls_version": "TLS 1.3",
+   "cipher_suite": "TLS_AES_128_GCM_SHA256",
+   "selected_group": "X25519MLKEM768",
+   "hello_retry_request": false,
+   "certificate_verified": true
+  },
+  {
+   "target": "peer0.org1 (D1)",
+   "address": "D1:7051",
+   "client_offer": "x25519-only",
+   "tls_version": "TLS 1.3",
+   "cipher_suite": "TLS_AES_128_GCM_SHA256",
+   "selected_group": "X25519",
+   "hello_retry_request": false,
+   "certificate_verified": true
+  },
+  {
+   "target": "peer0.org2 (D2)",
+   "address": "D2:7051",
+   "client_offer": "go-default",
+   "tls_version": "TLS 1.3",
+   "cipher_suite": "TLS_AES_128_GCM_SHA256",
+   "selected_group": "X25519MLKEM768",
+   "hello_retry_request": false,
+   "certificate_verified": true
+  },
+  {
+   "target": "peer0.org2 (D2)",
+   "address": "D2:7051",
+   "client_offer": "x25519-only",
+   "tls_version": "TLS 1.3",
+   "cipher_suite": "TLS_AES_128_GCM_SHA256",
+   "selected_group": "X25519",
+   "hello_retry_request": false,
+   "certificate_verified": true
+  }
+ ],
+ "time": "2026-12-04T14:54:53-07:00"
+}

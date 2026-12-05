@@ -1,0 +1,164 @@
+{
+ "generated": "2026-12-04T14:04:55-0700",
+ "source": "live amchannel via peer0.org1.example.com on D1, blocks 191768..191787 (height 191788), fetched in 14.5 s",
+ "offline": false,
+ "environment": {
+  "python": "3.12.3",
+  "cryptography": "51.0.0",
+  "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700H",
+  "machine": "x86_64"
+ },
+ "rows": [
+  {
+   "id": "L1",
+   "check": "orderer signatures verify on all 20 signed blocks",
+   "pass": true,
+   "detail": "OrdererMSP (CN=orderer.example.com)"
+  },
+  {
+   "id": "L2",
+   "check": "data hash matches the envelopes in all 20 blocks",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "L3",
+   "check": "previous-hash links hold across the 20-block window",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "L4",
+   "check": "our header hash of the newest block = Fabric's currentBlockHash",
+   "pass": true,
+   "detail": "7b7e5615e61205b1"
+  },
+  {
+   "id": "L5",
+   "check": "our header hash of the block before = Fabric's previousBlockHash",
+   "pass": true,
+   "detail": "8bb69fae60d52da8"
+  },
+  {
+   "id": "L6",
+   "check": "1 anchor statement(s) admitted by the PQ log",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "L7",
+   "check": "one anchor on block 191787 covers all 20 window blocks",
+   "pass": true,
+   "detail": "chain links and matches every anchor"
+  },
+  {
+   "id": "L8",
+   "check": "one byte changed in block 191778: caught",
+   "pass": true,
+   "detail": "block 191779: previous_hash does not link"
+  }
+ ],
+ "blocks": [
+  {
+   "number": 191768,
+   "header_hash": "d41efe8a9ca9caeb603e9fc4b936c73bbe81e820ec0ee240f27335f3b9596d4e",
+   "envelopes": 1
+  },
+  {
+   "number": 191769,
+   "header_hash": "bb55645bda86145aed7c8acfcd112b5845f30f6926bed5a9ac6dfd1cd6e038a1",
+   "envelopes": 1
+  },
+  {
+   "number": 191770,
+   "header_hash": "31728a5d595d1510710bac57c30541605f63f8d2ab75318e6db75f840506d02f",
+   "envelopes": 3
+  },
+  {
+   "number": 191771,
+   "header_hash": "c713791560ce14822f5e77b82a35d6ba4d6927b8e8f03c46de5f4fd41bf76b94",
+   "envelopes": 1
+  },
+  {
+   "number": 191772,
+   "header_hash": "6e753318a6ebc12d6850e2b16045ad8efd5ea69194697b376778ab36433b523c",
+   "envelopes": 5
+  },
+  {
+   "number": 191773,
+   "header_hash": "944f59de7d2f2e3b67ca17ce9012a1625206cb54260ed525ab21c0e83888df46",
+   "envelopes": 1
+  },
+  {
+   "number": 191774,
+   "header_hash": "5b84d33ccbe565d6838f2ca8f16de01cf5dc31c662a5452190f6a744c14287b2",
+   "envelopes": 1
+  },
+  {
+   "number": 191775,
+   "header_hash": "4b6b34b065c8b0a70e15869cc2181e6cb3e4dbc1f0d2fc5f4839f79ea5f08315",
+   "envelopes": 1
+  },
+  {
+   "number": 191776,
+   "header_hash": "5a9fa9d1da0b8fcbe291b67be8f3130ee19c63032113abd2539cb84b634bc5f4",
+   "envelopes": 2
+  },
+  {
+   "number": 191777,
+   "header_hash": "e5f8e8c3bbc6465342d526233171843822b79312b50d6577113014fc863855f6",
+   "envelopes": 1
+  },
+  {
+   "number": 191778,
+   "header_hash": "1e7b72eb1611c7082c298f45eb5a429bfdd997318709589614cdc594033c4f12",
+   "envelopes": 2
+  },
+  {
+   "number": 191779,
+   "header_hash": "a6b5448bfba2d7d8ad035ee9bd2912849086796ea9acd4b52599ea8a61e30283",
+   "envelopes": 4
+  },
+  {
+   "number": 191780,
+   "header_hash": "7ac1f68ef60d88b055cdfeba6b3a03d32ce6e87128527e1cee291fb88996d0d9",
+   "envelopes": 10
+  },
+  {
+   "number": 191781,
+   "header_hash": "c3d8df05130f89cfa2bfaa002ec6dfd52c474f4ad7b572a6ce43bb6a991bd5f9",
+   "envelopes": 1
+  },
+  {
+   "number": 191782,
+   "header_hash": "2b45dc942ea15b4be3b93d58d08c733cee45483f0e904c30b065262c9e98c057",
+   "envelopes": 1
+  },
+  {
+   "number": 191783,
+   "header_hash": "9ff8588901b15780fbe98afe455b5710d21a1d9c697d1a5c08ab1a87a39c8069",
+   "envelopes": 1
+  },
+  {
+   "number": 191784,
+   "header_hash": "7d9b1e8050da94d547762de3846e67b283881b75745bbdc805b820a3bd7cd668",
+   "envelopes": 2
+  },
+  {
+   "number": 191785,
+   "header_hash": "8a86ba52386dd965aa252305245bcd2a1bb3f0c7f29456fcbcbe3724704a49eb",
+   "envelopes": 1
+  },
+  {
+   "number": 191786,
+   "header_hash": "8bb69fae60d52da863bd1f160fb738245c6bf6bab7f9c17e0ef4b318bcf6173d",
+   "envelopes": 1
+  },
+  {
+   "number": 191787,
+   "header_hash": "7b7e5615e61205b125dbfd1e06279ada08369be815564d351bc633ea626b75eb",
+   "envelopes": 1
+  }
+ ]
+}

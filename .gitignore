@@ -1,0 +1,18 @@
+# local, large or machine-specific
+data/
+.venv/
+__pycache__/
+*.pyc
+poc/lab.env
+poc/go/bin/
+# internal planning documents
+SCOPE.md
+REPORT.md
+# manuscripts: only the table and figure generators are published
+paper/**
+!paper/
+!paper/p1/
+!paper/p1/gen_tables.py
+!paper/p1/gen_figures.py
+!paper/p2/
+!paper/p2/gen_tables.py

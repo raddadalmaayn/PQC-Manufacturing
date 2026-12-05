@@ -1,0 +1,11 @@
+[
+  {
+    "condition": "C",
+    "run_index": 1,
+    "W": 1,
+    "total": 500,
+    "dir": "~/pqcm-bench/run/C/run1",
+    "invariant_holds": true,
+    "session_id": "Smx9j3obh"
+  }
+]

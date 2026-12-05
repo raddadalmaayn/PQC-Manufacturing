@@ -1,0 +1,408 @@
+{
+ "generated": "2026-12-03T21:46:03-0700",
+ "environment": {
+  "python": "3.12.3",
+  "cryptography": "51.0.0",
+  "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700H",
+  "machine": "x86_64"
+ },
+ "setup": {
+  "data_object": "bundle_cube_done.json (canonical JSON)",
+  "data_bytes": 13528,
+  "logs": {
+   "tsa-A/ML-DSA-44/sha256": {
+    "alg": "ML-DSA-44",
+    "hash": "sha256"
+   },
+   "tsa-B/ML-DSA-87/sha256": {
+    "alg": "ML-DSA-87",
+    "hash": "sha256"
+   },
+   "tsa-C/ML-DSA-87/sha3-512": {
+    "alg": "ML-DSA-87",
+    "hash": "sha3_512"
+   },
+   "tsa-D/SLH-DSA-SHA2-128s/sha256": {
+    "alg": "SLH-DSA-SHA2-128s",
+    "hash": "sha256"
+   },
+   "tsa-E/SLH-DSA-SHAKE-128s/sha3-512": {
+    "alg": "SLH-DSA-SHAKE-128s",
+    "hash": "sha3_512"
+   }
+  },
+  "steps": [
+   {
+    "kind": "initial",
+    "log": "tsa-A/ML-DSA-44/sha256",
+    "t": 100
+   },
+   {
+    "kind": "timestamp_renewal",
+    "log": "tsa-B/ML-DSA-87/sha256",
+    "t": 1500
+   },
+   {
+    "kind": "hash_renewal",
+    "log": "tsa-C/ML-DSA-87/sha3-512",
+    "t": 2500
+   }
+  ],
+  "late_renewal_t": 2200,
+  "forgery_stamped_t": 1100,
+  "witnesses_per_log": 3,
+  "lattice_steps": [
+   {
+    "kind": "timestamp_renewal",
+    "log": "tsa-D/SLH-DSA-SHA2-128s/sha256",
+    "t": 1500,
+    "row": "R12"
+   },
+   {
+    "kind": "timestamp_renewal",
+    "log": "tsa-D/SLH-DSA-SHA2-128s/sha256",
+    "t": 1900,
+    "row": "R13"
+   },
+   {
+    "kind": "initial",
+    "log": "tsa-D/SLH-DSA-SHA2-128s/sha256",
+    "t": 100,
+    "row": "R14-R16"
+   },
+   {
+    "kind": "hash_renewal",
+    "log": "tsa-E/SLH-DSA-SHAKE-128s/sha3-512",
+    "t": 2500,
+    "row": "R16"
+   }
+  ],
+  "backdated_claim_t": 50,
+  "witness_rotation_t": 1800,
+  "slh_backend": "Go 1.27 + CIRCL (poc/go/cmd/slhsvc)"
+ },
+ "retired_at_scenario": {
+  "Ed25519": 1000,
+  "ML-DSA-44": 2000,
+  "ML-DSA-87": null,
+  "SLH-DSA-SHA2-128s": null,
+  "SLH-DSA-SHAKE-128s": null,
+  "sha256": 3000,
+  "sha3_512": null,
+  "shake256": null
+ },
+ "lattice_break_scenario": {
+  "Ed25519": 1000,
+  "ML-DSA-44": 1800,
+  "ML-DSA-87": 1800,
+  "SLH-DSA-SHA2-128s": null,
+  "SLH-DSA-SHAKE-128s": null,
+  "sha256": 3000,
+  "sha3_512": null,
+  "shake256": null
+ },
+ "rests_on": {
+  "ML-DSA-44": "shake256",
+  "ML-DSA-87": "shake256",
+  "SLH-DSA-SHA2-128s": "sha256",
+  "SLH-DSA-SHAKE-128s": "shake256"
+ },
+ "quorum": 2,
+ "rows": [
+  {
+   "id": "R1",
+   "group": "planned",
+   "check": "initial stamp only, verified at t=500",
+   "expected": "VALID",
+   "observed": "VALID",
+   "pass": true,
+   "limitation": false,
+   "detail": "valid; attested times [100]"
+  },
+  {
+   "id": "R2",
+   "group": "planned",
+   "check": "after Q-day for Ed25519 (t=1200): signature attested at t=100",
+   "expected": "VALID",
+   "observed": "VALID",
+   "pass": true,
+   "limitation": false,
+   "detail": "valid; attested times [100]"
+  },
+  {
+   "id": "R3",
+   "group": "planned",
+   "check": "t=2100, ML-DSA-44 retired, never renewed",
+   "expected": "INVALID",
+   "observed": "INVALID",
+   "pass": true,
+   "limitation": false,
+   "detail": "step 0: ML-DSA-44 retired at 2000 before it was renewed (next 2100)"
+  },
+  {
+   "id": "R4",
+   "group": "planned",
+   "check": "t=2100, timestamp renewal to ML-DSA-87 at t=1500",
+   "expected": "VALID",
+   "observed": "VALID",
+   "pass": true,
+   "limitation": false,
+   "detail": "valid; attested times [100, 1500]"
+  },
+  {
+   "id": "R5",
+   "group": "planned",
+   "check": "t=3100, SHA-256 retired, no hash renewal",
+   "expected": "INVALID",
+   "observed": "INVALID",
+   "pass": true,
+   "limitation": false,
+   "detail": "step 1: sha256 retired at 3000 before it was renewed (next 3100)"
+  },
+  {
+   "id": "R6",
+   "group": "planned",
+   "check": "t=3100, hash renewal to SHA3-512 at t=2500",
+   "expected": "VALID",
+   "observed": "VALID",
+   "pass": true,
+   "limitation": false,
+   "detail": "valid; attested times [100, 1500, 2500]"
+  },
+  {
+   "id": "R7",
+   "group": "planned",
+   "check": "renewal done too late (t=2200, after ML-DSA-44 retired)",
+   "expected": "INVALID",
+   "observed": "INVALID",
+   "pass": true,
+   "limitation": false,
+   "detail": "step 0: ML-DSA-44 retired at 2000 before it was renewed (next 2200)"
+  },
+  {
+   "id": "R8",
+   "group": "planned",
+   "check": "one byte of the record changed",
+   "expected": "INVALID",
+   "observed": "INVALID",
+   "pass": true,
+   "limitation": false,
+   "detail": "step 0 (initial): digest not in the stamped checkpoint"
+  },
+  {
+   "id": "R9",
+   "group": "planned",
+   "check": "Q-day forgery with a valid Ed25519 signature, stamped at t=1100",
+   "expected": "INVALID",
+   "observed": "INVALID",
+   "pass": true,
+   "limitation": false,
+   "detail": "record first attested at 1100, after Ed25519 was retired (1000)"
+  },
+  {
+   "id": "R10",
+   "group": "planned",
+   "check": "back-dated cosignatures from witnesses the operator controls",
+   "expected": "INVALID",
+   "observed": "INVALID",
+   "pass": true,
+   "limitation": false,
+   "detail": "step 0 (initial): only 0 trusted witness cosignatures"
+  },
+  {
+   "id": "R11",
+   "group": "lattice",
+   "check": "renewed within lattices (ML-DSA-44 -> ML-DSA-87 at t=1500)",
+   "expected": "INVALID",
+   "observed": "INVALID",
+   "pass": true,
+   "limitation": false,
+   "detail": "step 1: ML-DSA-87 retired at 1800 before it was renewed (next 2100)"
+  },
+  {
+   "id": "R12",
+   "group": "lattice",
+   "check": "renewed into SLH-DSA-SHA2-128s at t=1500, before the break",
+   "expected": "VALID",
+   "observed": "VALID",
+   "pass": true,
+   "limitation": false,
+   "detail": "valid; attested times [100, 1500]"
+  },
+  {
+   "id": "R13",
+   "group": "lattice",
+   "check": "renewed into SLH-DSA at t=1900, after the break",
+   "expected": "INVALID",
+   "observed": "INVALID",
+   "pass": true,
+   "limitation": false,
+   "detail": "step 0: ML-DSA-44 retired at 1800 before it was renewed (next 1900)"
+  },
+  {
+   "id": "R14",
+   "group": "lattice",
+   "check": "lattice chain plus a parallel SLH-DSA chain from t=100",
+   "expected": "VALID",
+   "observed": "VALID",
+   "pass": true,
+   "limitation": false,
+   "detail": "lattice: step 1: ML-DSA-87 retired at 1800 before it was renewed (next 2100); hash-based: valid; attested times [100]"
+  },
+  {
+   "id": "R15",
+   "group": "lattice",
+   "check": "t=3100: SHA-256 retired; SLH-DSA-SHA2 chain without hash renewal",
+   "expected": "INVALID",
+   "observed": "INVALID",
+   "pass": true,
+   "limitation": false,
+   "detail": "step 0: SLH-DSA-SHA2-128s retired at 3000 before it was renewed (next 3100)"
+  },
+  {
+   "id": "R16",
+   "group": "lattice",
+   "check": "t=3100: hash renewal into SLH-DSA-SHAKE/SHA3-512 at t=2500",
+   "expected": "VALID",
+   "observed": "VALID",
+   "pass": true,
+   "limitation": false,
+   "detail": "valid; attested times [100, 2500]"
+  },
+  {
+   "id": "W1",
+   "group": "witness",
+   "check": "1 of 3 initial-step witness keys compromised at t=1200, before renewal",
+   "expected": "VALID",
+   "observed": "VALID",
+   "pass": true,
+   "limitation": false,
+   "detail": "valid; attested times [100, 1500]"
+  },
+  {
+   "id": "W2",
+   "group": "witness",
+   "check": "2 of 3 initial-step witness keys compromised at t=1200, before renewal",
+   "expected": "INVALID",
+   "observed": "INVALID",
+   "pass": true,
+   "limitation": false,
+   "detail": "step 0: only 1 witness keys still uncompromised at 1500"
+  },
+  {
+   "id": "W3",
+   "group": "witness",
+   "check": "2 of 3 initial-step witness keys compromised at t=1800, after renewal",
+   "expected": "VALID",
+   "observed": "VALID",
+   "pass": true,
+   "limitation": false,
+   "detail": "valid; attested times [100, 1500]"
+  },
+  {
+   "id": "W4",
+   "group": "witness",
+   "check": "a witness organization dissolved at t=600, key destroyed",
+   "expected": "VALID",
+   "observed": "VALID",
+   "pass": true,
+   "limitation": false,
+   "detail": "valid; attested times [100, 1500]"
+  },
+  {
+   "id": "W5",
+   "group": "witness",
+   "check": "renewal-step witnesses rotate keys at t=1800; old keys kept",
+   "expected": "VALID",
+   "observed": "VALID",
+   "pass": true,
+   "limitation": false,
+   "detail": "valid; attested times [100, 1500]"
+  },
+  {
+   "id": "W6",
+   "group": "witness",
+   "check": "same rotation; trust store keeps only current keys",
+   "expected": "INVALID",
+   "observed": "INVALID",
+   "pass": true,
+   "limitation": false,
+   "detail": "step 1 (timestamp_renewal): only 0 trusted witness cosignatures"
+  },
+  {
+   "id": "W7",
+   "group": "witness",
+   "check": "2 of 3 newest-step witness keys compromised at t=3050, not renewed",
+   "expected": "INVALID",
+   "observed": "INVALID",
+   "pass": true,
+   "limitation": false,
+   "detail": "step 2: only 1 witness keys still uncompromised at 3100"
+  },
+  {
+   "id": "W8",
+   "group": "witness",
+   "check": "Q-day forgery back-dated to t=50 with stolen keys; theft published",
+   "expected": "INVALID",
+   "observed": "INVALID",
+   "pass": true,
+   "limitation": false,
+   "detail": "step 0: only 0 witness keys still uncompromised at 1400"
+  },
+  {
+   "id": "W9",
+   "group": "witness",
+   "check": "same forgery; theft never published",
+   "expected": "VALID",
+   "observed": "VALID",
+   "pass": true,
+   "limitation": true,
+   "detail": "valid; attested times [50]"
+  },
+  {
+   "id": "W10",
+   "group": "witness",
+   "check": "one stolen witness key's cosignature repeated to fake a quorum",
+   "expected": "INVALID",
+   "observed": "INVALID",
+   "pass": true,
+   "limitation": false,
+   "detail": "step 0 (initial): only 1 trusted witness cosignatures"
+  }
+ ],
+ "sizes_bytes": {
+  "initial": 19782,
+  "timestamp_renewal": 37451,
+  "hash_renewal": 37502,
+  "evidence_record_total": 94739,
+  "slh_timestamp_renewal": 63339,
+  "slh_initial": 63392,
+  "slh_shake_hash_renewal": 63397,
+  "slh_chain_total": 126792
+ },
+ "stamp_seconds": {
+  "tsa-A/ML-DSA-44/sha256": {
+   "stamps": 1,
+   "median_s": 0.002066742003080435
+  },
+  "tsa-B/ML-DSA-87/sha256": {
+   "stamps": 3,
+   "median_s": 0.002831363002769649
+  },
+  "tsa-C/ML-DSA-87/sha3-512": {
+   "stamps": 1,
+   "median_s": 0.003516835000482388
+  },
+  "tsa-D/SLH-DSA-SHA2-128s/sha256": {
+   "stamps": 3,
+   "median_s": 2.1222823610005435
+  },
+  "tsa-E/SLH-DSA-SHAKE-128s/sha3-512": {
+   "stamps": 1,
+   "median_s": 5.924537377999513
+  }
+ },
+ "pending": "ASN.1 (RFC 4998) encoding of the steps; real clocks instead of logical time",
+ "notes": "Logical time; retirement dates are scenario parameters. The data object is the real Ender-3 bundle; forgeries use a stand-in device key. W9 is a stated limitation: an unpublished witness-key theft is not detectable from the evidence record alone."
+}

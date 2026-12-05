@@ -1,0 +1,382 @@
+{
+  "run_id": "Smx9j3obh-C-r1",
+  "condition": "C",
+  "run_index": 1,
+  "harness_version": "2.1.0",
+  "schema_version": 1,
+  "git_commit_source": "540b65fb9d8f289f118ce469d53f96f9a6ba00b8",
+  "source_chaincode_tree_dirty": false,
+  "git_commit_harness_host": "dc07bbadfeadb0dec4043a6ea8287aaf92450e5f",
+  "chaincode_sha256_expected": "46ae8a9f2cfcac4cf967ddcd0bf47e381f3f3377b8647b52c94dd39cb40ecff5",
+  "chaincode_package_ids": {
+    "org1": "UNKNOWN",
+    "org2": "UNKNOWN",
+    "org3": "UNKNOWN",
+    "org4": "UNKNOWN"
+  },
+  "channel_params": {
+    "error": "ERROR: Command failed: bash -lc export PATH=$HOME/fabric-tools/bin:$PATH; cd /tmp && rm -f _m.pb _m.json && source /tmp/pe.sh 1 7051 >/dev/null 2>&1; peer channel fetch config /tmp/_m.pb -o orderer.example.com:7050 --ordererTLSHostnameOverride orderer.example.com -c amchannel --tls --cafile $ORDERER"
+  },
+  "condition_params": {
+    "W": 1,
+    "total": 500,
+    "warmup_count": 5,
+    "warmup_ms": 2000,
+    "read_target_key": null
+  },
+  "wall_clock_start": "2026-12-04T22:01:51.339Z",
+  "wall_clock_end": "2026-12-04T22:06:31.645Z",
+  "cooldown_observed_ms": 0,
+  "timing": {
+    "wall_start_ns": "9158649102224257",
+    "wall_end_ns": "9158913375583149",
+    "steady_start_ns": "9158660302814598",
+    "steady_end_ns": "9158913375563672",
+    "steady_duration_ms": 253072.749074,
+    "total_duration_ms": 264273.358892,
+    "completed": 500
+  },
+  "ledger_before": {
+    "captured_at": "2026-12-04T22:01:51.356Z",
+    "peers": {
+      "org1": {
+        "height": 191791,
+        "currentBlockHash": "K/LJU081MsSiARvmG8E+kWEGyM/gjD6jm9E0Xo0v/fE=",
+        "previousBlockHash": "Ug6gOklOUQbHBR0b07nuc5TmpPuHUvd0MlBMvRWhaOg="
+      },
+      "org2": {
+        "height": 191791,
+        "currentBlockHash": "K/LJU081MsSiARvmG8E+kWEGyM/gjD6jm9E0Xo0v/fE=",
+        "previousBlockHash": "Ug6gOklOUQbHBR0b07nuc5TmpPuHUvd0MlBMvRWhaOg="
+      },
+      "org3": {
+        "height": 191791,
+        "currentBlockHash": "K/LJU081MsSiARvmG8E+kWEGyM/gjD6jm9E0Xo0v/fE=",
+        "previousBlockHash": "Ug6gOklOUQbHBR0b07nuc5TmpPuHUvd0MlBMvRWhaOg="
+      },
+      "org4": {
+        "height": 191791,
+        "currentBlockHash": "K/LJU081MsSiARvmG8E+kWEGyM/gjD6jm9E0Xo0v/fE=",
+        "previousBlockHash": "Ug6gOklOUQbHBR0b07nuc5TmpPuHUvd0MlBMvRWhaOg="
+      }
+    },
+    "orderers": {
+      "orderer.example.com": {
+        "name": "amchannel",
+        "url": "/participation/v1/channels/amchannel",
+        "consensusRelation": "consenter",
+        "status": "active",
+        "height": 191791
+      },
+      "orderer2.example.com": {
+        "name": "amchannel",
+        "url": "/participation/v1/channels/amchannel",
+        "consensusRelation": "consenter",
+        "status": "active",
+        "height": 191791
+      },
+      "orderer3.example.com": {
+        "name": "amchannel",
+        "url": "/participation/v1/channels/amchannel",
+        "consensusRelation": "consenter",
+        "status": "active",
+        "height": 191791
+      }
+    }
+  },
+  "ledger_after": {
+    "captured_at": "2026-12-04T22:06:31.656Z",
+    "peers": {
+      "org1": {
+        "height": 192291,
+        "currentBlockHash": "diAyITOGBeGlA83eEGLukAd/XzplWECgi0eay1xkYfg=",
+        "previousBlockHash": "h27memv+FkkzVCqvQ/vcCe2oCY6/dqfS6Olr1oQPyGk="
+      },
+      "org2": {
+        "height": 192291,
+        "currentBlockHash": "diAyITOGBeGlA83eEGLukAd/XzplWECgi0eay1xkYfg=",
+        "previousBlockHash": "h27memv+FkkzVCqvQ/vcCe2oCY6/dqfS6Olr1oQPyGk="
+      },
+      "org3": {
+        "height": 192291,
+        "currentBlockHash": "diAyITOGBeGlA83eEGLukAd/XzplWECgi0eay1xkYfg=",
+        "previousBlockHash": "h27memv+FkkzVCqvQ/vcCe2oCY6/dqfS6Olr1oQPyGk="
+      },
+      "org4": {
+        "height": 192291,
+        "currentBlockHash": "diAyITOGBeGlA83eEGLukAd/XzplWECgi0eay1xkYfg=",
+        "previousBlockHash": "h27memv+FkkzVCqvQ/vcCe2oCY6/dqfS6Olr1oQPyGk="
+      }
+    },
+    "orderers": {
+      "orderer.example.com": {
+        "name": "amchannel",
+        "url": "/participation/v1/channels/amchannel",
+        "consensusRelation": "consenter",
+        "status": "active",
+        "height": 192291
+      },
+      "orderer2.example.com": {
+        "name": "amchannel",
+        "url": "/participation/v1/channels/amchannel",
+        "consensusRelation": "consenter",
+        "status": "active",
+        "height": 192291
+      },
+      "orderer3.example.com": {
+        "name": "amchannel",
+        "url": "/participation/v1/channels/amchannel",
+        "consensusRelation": "consenter",
+        "status": "active",
+        "height": 192291
+      }
+    },
+    "convergence": {
+      "converged": true,
+      "wait_ms": 248,
+      "polls": 1,
+      "timeout_ms": 900000,
+      "poll_ms": 1000,
+      "laggards_last_poll": null
+    }
+  },
+  "ledger_convergence": {
+    "converged": true,
+    "wait_ms": 248,
+    "polls": 1,
+    "timeout_ms": 900000,
+    "poll_ms": 1000,
+    "laggards_last_poll": null
+  },
+  "height_delta": {
+    "org1": 500,
+    "org2": 500,
+    "org3": 500,
+    "org4": 500
+  },
+  "peers_agree_after": {
+    "height": true,
+    "hash": true
+  },
+  "counts": {
+    "submitted": 500,
+    "committed": 500,
+    "errors_by_class": {
+      "MVCC_READ_CONFLICT": 0,
+      "PHANTOM_READ_CONFLICT": 0,
+      "ENDORSEMENT_POLICY_FAILURE": 0,
+      "CHAINCODE_REJECT": 0,
+      "ENDORSE_MISMATCH": 0,
+      "GATEWAY_DEADLINE": 0,
+      "GATEWAY_UNAVAILABLE": 0,
+      "ORDERER_UNAVAILABLE": 0,
+      "COMMIT_TIMEOUT": 0,
+      "OTHER": 0
+    },
+    "error_total": 0,
+    "invariant_holds": true,
+    "warmup_count_observed": 5,
+    "steady_count": 495
+  },
+  "suspect_low_steady_count": false,
+  "stake_before": null,
+  "stake_after": null,
+  "state_keys_before": {
+    "error": "1 CANCELLED: Call cancelled"
+  },
+  "state_keys_after": {
+    "activeActors": 54503,
+    "totalRatings": 56073,
+    "linkedEvents": 29393,
+    "totalDisputes": 0,
+    "totalAssets_DEFECTIVE_ALWAYS_ZERO": 0,
+    "counted_keys": 139969
+  },
+  "resource_coverage": "PENDING",
+  "gateway_deadlines_ms": {
+    "evaluate": 15000,
+    "endorse": 60000,
+    "submit": 60000,
+    "commitStatus": 300000
+  },
+  "clients_n": 1,
+  "container_inventory": {
+    "D1": [
+      {
+        "name": "peer0.org9.example.com",
+        "image_tag": "hyperledger/fabric-peer:latest",
+        "image_digest": "sha256:222c37c35011fca3b10d7dddc031804fb3b478c117173a78e2fd6535726df16a",
+        "started_at": "2026-10-12T20:16:50.470837984Z"
+      },
+      {
+        "name": "peer0.org5.example.com",
+        "image_tag": "hyperledger/fabric-peer:latest",
+        "image_digest": "sha256:222c37c35011fca3b10d7dddc031804fb3b478c117173a78e2fd6535726df16a",
+        "started_at": "2026-10-12T20:16:43.048886089Z"
+      },
+      {
+        "name": "cc-labv11",
+        "image_tag": "labv11_ccaas_image:latest",
+        "image_digest": "sha256:068815f4a15f44e8d1826cb288079d46f115da1708a362c371826a533aac9c40",
+        "started_at": "2026-10-12T19:31:52.899935375Z"
+      },
+      {
+        "name": "cc-unified",
+        "image_tag": "unified_ccaas_image:latest",
+        "image_digest": "sha256:69ace66880c3a5b8b814fbdf66f11c168843dbd4b0cde85c0082b9247ad089f5",
+        "started_at": "2026-08-23T20:31:15.192275333Z"
+      },
+      {
+        "name": "peer0.org1.example.com",
+        "image_tag": "hyperledger/fabric-peer:latest",
+        "image_digest": "sha256:222c37c35011fca3b10d7dddc031804fb3b478c117173a78e2fd6535726df16a",
+        "started_at": "2026-10-12T19:34:41.518152803Z"
+      }
+    ],
+    "D2": [
+      {
+        "name": "peer0.org10.example.com",
+        "image_tag": "hyperledger/fabric-peer:latest",
+        "image_digest": "sha256:222c37c35011fca3b10d7dddc031804fb3b478c117173a78e2fd6535726df16a",
+        "started_at": "2026-10-12T20:16:53.2830624Z"
+      },
+      {
+        "name": "peer0.org6.example.com",
+        "image_tag": "hyperledger/fabric-peer:latest",
+        "image_digest": "sha256:222c37c35011fca3b10d7dddc031804fb3b478c117173a78e2fd6535726df16a",
+        "started_at": "2026-10-12T20:16:45.86409164Z"
+      },
+      {
+        "name": "cc-labv11",
+        "image_tag": "labv11_ccaas_image:latest",
+        "image_digest": "sha256:068815f4a15f44e8d1826cb288079d46f115da1708a362c371826a533aac9c40",
+        "started_at": "2026-10-12T19:31:57.210384717Z"
+      },
+      {
+        "name": "orderer2.example.com",
+        "image_tag": "hyperledger/fabric-orderer:3.1.4",
+        "image_digest": "sha256:5cf04c3399a0b9a374840d51e09c0a0fce5ef8d8a59dc8fd24ec999d37b4c7f8",
+        "started_at": "2026-08-23T20:21:12.244619787Z"
+      },
+      {
+        "name": "cc-unified",
+        "image_tag": "unified_ccaas_image:latest",
+        "image_digest": "sha256:69ace66880c3a5b8b814fbdf66f11c168843dbd4b0cde85c0082b9247ad089f5",
+        "started_at": "2026-08-23T20:31:17.703181664Z"
+      },
+      {
+        "name": "peer0.org2.example.com",
+        "image_tag": "hyperledger/fabric-peer:latest",
+        "image_digest": "sha256:222c37c35011fca3b10d7dddc031804fb3b478c117173a78e2fd6535726df16a",
+        "started_at": "2026-10-12T19:34:43.194120899Z"
+      }
+    ],
+    "D3": [
+      {
+        "name": "peer0.org11.example.com",
+        "image_tag": "hyperledger/fabric-peer:latest",
+        "image_digest": "sha256:222c37c35011fca3b10d7dddc031804fb3b478c117173a78e2fd6535726df16a",
+        "started_at": "2026-10-12T20:16:54.442577816Z"
+      },
+      {
+        "name": "peer0.org7.example.com",
+        "image_tag": "hyperledger/fabric-peer:latest",
+        "image_digest": "sha256:222c37c35011fca3b10d7dddc031804fb3b478c117173a78e2fd6535726df16a",
+        "started_at": "2026-10-12T20:16:46.911857644Z"
+      },
+      {
+        "name": "cc-labv11",
+        "image_tag": "labv11_ccaas_image:latest",
+        "image_digest": "sha256:068815f4a15f44e8d1826cb288079d46f115da1708a362c371826a533aac9c40",
+        "started_at": "2026-10-12T19:31:59.561873275Z"
+      },
+      {
+        "name": "orderer3.example.com",
+        "image_tag": "hyperledger/fabric-orderer:3.1.4",
+        "image_digest": "sha256:5cf04c3399a0b9a374840d51e09c0a0fce5ef8d8a59dc8fd24ec999d37b4c7f8",
+        "started_at": "2026-08-23T20:23:29.545690168Z"
+      },
+      {
+        "name": "cc-unified",
+        "image_tag": "unified_ccaas_image:latest",
+        "image_digest": "sha256:69ace66880c3a5b8b814fbdf66f11c168843dbd4b0cde85c0082b9247ad089f5",
+        "started_at": "2026-08-23T20:31:18.79412657Z"
+      },
+      {
+        "name": "peer0.org3.example.com",
+        "image_tag": "hyperledger/fabric-peer:latest",
+        "image_digest": "sha256:222c37c35011fca3b10d7dddc031804fb3b478c117173a78e2fd6535726df16a",
+        "started_at": "2026-10-12T19:34:44.329083676Z"
+      }
+    ],
+    "D4": [
+      {
+        "name": "peer0.org12.example.com",
+        "image_tag": "hyperledger/fabric-peer:latest",
+        "image_digest": "sha256:222c37c35011fca3b10d7dddc031804fb3b478c117173a78e2fd6535726df16a",
+        "started_at": "2026-12-03T20:30:06.179086784Z"
+      },
+      {
+        "name": "peer0.org8.example.com",
+        "image_tag": "hyperledger/fabric-peer:latest",
+        "image_digest": "sha256:222c37c35011fca3b10d7dddc031804fb3b478c117173a78e2fd6535726df16a",
+        "started_at": "2026-12-03T20:30:06.180832558Z"
+      },
+      {
+        "name": "cc-labv11",
+        "image_tag": "labv11_ccaas_image:latest",
+        "image_digest": "sha256:068815f4a15f44e8d1826cb288079d46f115da1708a362c371826a533aac9c40",
+        "started_at": "2026-12-03T20:30:06.179965611Z"
+      },
+      {
+        "name": "cc-unified",
+        "image_tag": "unified_ccaas_image:latest",
+        "image_digest": "sha256:69ace66880c3a5b8b814fbdf66f11c168843dbd4b0cde85c0082b9247ad089f5",
+        "started_at": "2026-12-03T20:33:08.176861727Z"
+      },
+      {
+        "name": "peer0.org4.example.com",
+        "image_tag": "hyperledger/fabric-peer:latest",
+        "image_digest": "sha256:222c37c35011fca3b10d7dddc031804fb3b478c117173a78e2fd6535726df16a",
+        "started_at": "2026-12-03T20:33:08.258911887Z"
+      },
+      {
+        "name": "orderer.example.com",
+        "image_tag": "hyperledger/fabric-orderer:latest",
+        "image_digest": "sha256:5cf04c3399a0b9a374840d51e09c0a0fce5ef8d8a59dc8fd24ec999d37b4c7f8",
+        "started_at": "2026-12-03T20:33:08.093892057Z"
+      }
+    ]
+  },
+  "chaincode_sha256_observed": {
+    "D1": "46ae8a9f2cfcac4cf967ddcd0bf47e381f3f3377b8647b52c94dd39cb40ecff5",
+    "D2": "46ae8a9f2cfcac4cf967ddcd0bf47e381f3f3377b8647b52c94dd39cb40ecff5",
+    "D3": "46ae8a9f2cfcac4cf967ddcd0bf47e381f3f3377b8647b52c94dd39cb40ecff5",
+    "D4": "46ae8a9f2cfcac4cf967ddcd0bf47e381f3f3377b8647b52c94dd39cb40ecff5"
+  },
+  "env_snapshot_captured_at": "2026-12-04T22:01:12.912Z",
+  "qdisc_state": {
+    "D1": {
+      "iface": "enp4s0f0",
+      "qdisc": "qdisc mq 0: root  qdisc fq_codel 0: parent :1 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64  "
+    },
+    "D2": {
+      "iface": "enp0s25",
+      "qdisc": "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64  "
+    },
+    "D3": {
+      "iface": "eno1",
+      "qdisc": "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64  "
+    },
+    "D4": {
+      "iface": "eno1",
+      "qdisc": "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64  "
+    }
+  },
+  "netem_in_effect": null,
+  "endorsement_policy_in_effect": "MAJORITY",
+  "node_versions": {
+    "node": "v18.20.8",
+    "harness_host": "desktop1-manufacturer"
+  }
+}

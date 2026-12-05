@@ -1,0 +1,473 @@
+{
+ "generated": "2026-12-03T18:28:00-0700",
+ "environment": {
+  "python": "3.12.3",
+  "cryptography": "51.0.0",
+  "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700H",
+  "machine": "x86_64"
+ },
+ "go": "go version go1.27.4 linux/amd64",
+ "circl": "github.com/cloudflare/circl v1.6.5",
+ "python_to_go": [
+  {
+   "name": "py ML-DSA-44 valid",
+   "alg": "ML-DSA-44",
+   "expect": true,
+   "observed": true,
+   "pass": true
+  },
+  {
+   "name": "py ML-DSA-44 message changed",
+   "alg": "ML-DSA-44",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "py ML-DSA-44 wrong context",
+   "alg": "ML-DSA-44",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "py ML-DSA-65 valid",
+   "alg": "ML-DSA-65",
+   "expect": true,
+   "observed": true,
+   "pass": true
+  },
+  {
+   "name": "py ML-DSA-65 message changed",
+   "alg": "ML-DSA-65",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "py ML-DSA-65 wrong context",
+   "alg": "ML-DSA-65",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "py ML-DSA-87 valid",
+   "alg": "ML-DSA-87",
+   "expect": true,
+   "observed": true,
+   "pass": true
+  },
+  {
+   "name": "py ML-DSA-87 message changed",
+   "alg": "ML-DSA-87",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "py ML-DSA-87 wrong context",
+   "alg": "ML-DSA-87",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "py Ed25519 valid",
+   "alg": "Ed25519",
+   "expect": true,
+   "observed": true,
+   "pass": true
+  },
+  {
+   "name": "py Ed25519 message changed",
+   "alg": "Ed25519",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "py Ed25519 wrong context",
+   "alg": "Ed25519",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "py Ed25519+ML-DSA-44 valid",
+   "alg": "Ed25519+ML-DSA-44",
+   "expect": true,
+   "observed": true,
+   "pass": true
+  },
+  {
+   "name": "py Ed25519+ML-DSA-44 message changed",
+   "alg": "Ed25519+ML-DSA-44",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "py Ed25519+ML-DSA-44 wrong context",
+   "alg": "Ed25519+ML-DSA-44",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "py Ed25519+ML-DSA-44 ML-DSA part zeroed",
+   "alg": "Ed25519+ML-DSA-44",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "py Ed25519+ML-DSA-44 Ed25519 part presented alone",
+   "alg": "Ed25519",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "py Ed25519+ML-DSA-65 valid",
+   "alg": "Ed25519+ML-DSA-65",
+   "expect": true,
+   "observed": true,
+   "pass": true
+  },
+  {
+   "name": "py Ed25519+ML-DSA-65 message changed",
+   "alg": "Ed25519+ML-DSA-65",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "py Ed25519+ML-DSA-65 wrong context",
+   "alg": "Ed25519+ML-DSA-65",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "py Ed25519+ML-DSA-65 ML-DSA part zeroed",
+   "alg": "Ed25519+ML-DSA-65",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "py Ed25519+ML-DSA-65 Ed25519 part presented alone",
+   "alg": "Ed25519",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "py Ed25519+ML-DSA-87 valid",
+   "alg": "Ed25519+ML-DSA-87",
+   "expect": true,
+   "observed": true,
+   "pass": true
+  },
+  {
+   "name": "py Ed25519+ML-DSA-87 message changed",
+   "alg": "Ed25519+ML-DSA-87",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "py Ed25519+ML-DSA-87 wrong context",
+   "alg": "Ed25519+ML-DSA-87",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "py Ed25519+ML-DSA-87 ML-DSA part zeroed",
+   "alg": "Ed25519+ML-DSA-87",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "py Ed25519+ML-DSA-87 Ed25519 part presented alone",
+   "alg": "Ed25519",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "log PRINT_JOB entry (device hybrid signature)",
+   "alg": "Ed25519+ML-DSA-65",
+   "expect": true,
+   "observed": true,
+   "pass": true
+  },
+  {
+   "name": "log checkpoint (ML-DSA-44)",
+   "alg": "ML-DSA-44",
+   "expect": true,
+   "observed": true,
+   "pass": true
+  },
+  {
+   "name": "witness cosignature (ML-DSA-44)",
+   "alg": "ML-DSA-44",
+   "expect": true,
+   "observed": true,
+   "pass": true
+  }
+ ],
+ "go_to_python": [
+  {
+   "name": "go-signed ML-DSA-44",
+   "alg": "ML-DSA-44",
+   "expect": true,
+   "observed": true,
+   "pass": true
+  },
+  {
+   "name": "go-signed ML-DSA-44 (bit flipped)",
+   "alg": "ML-DSA-44",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "go-signed ML-DSA-65",
+   "alg": "ML-DSA-65",
+   "expect": true,
+   "observed": true,
+   "pass": true
+  },
+  {
+   "name": "go-signed ML-DSA-65 (bit flipped)",
+   "alg": "ML-DSA-65",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "go-signed ML-DSA-87",
+   "alg": "ML-DSA-87",
+   "expect": true,
+   "observed": true,
+   "pass": true
+  },
+  {
+   "name": "go-signed ML-DSA-87 (bit flipped)",
+   "alg": "ML-DSA-87",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "go-signed Ed25519",
+   "alg": "Ed25519",
+   "expect": true,
+   "observed": true,
+   "pass": true
+  },
+  {
+   "name": "go-signed Ed25519 (bit flipped)",
+   "alg": "Ed25519",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "go-signed Ed25519+ML-DSA-44",
+   "alg": "Ed25519+ML-DSA-44",
+   "expect": true,
+   "observed": true,
+   "pass": true
+  },
+  {
+   "name": "go-signed Ed25519+ML-DSA-44 (bit flipped)",
+   "alg": "Ed25519+ML-DSA-44",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "go-signed Ed25519+ML-DSA-65",
+   "alg": "Ed25519+ML-DSA-65",
+   "expect": true,
+   "observed": true,
+   "pass": true
+  },
+  {
+   "name": "go-signed Ed25519+ML-DSA-65 (bit flipped)",
+   "alg": "Ed25519+ML-DSA-65",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  },
+  {
+   "name": "go-signed Ed25519+ML-DSA-87",
+   "alg": "Ed25519+ML-DSA-87",
+   "expect": true,
+   "observed": true,
+   "pass": true
+  },
+  {
+   "name": "go-signed Ed25519+ML-DSA-87 (bit flipped)",
+   "alg": "Ed25519+ML-DSA-87",
+   "expect": false,
+   "observed": false,
+   "pass": true
+  }
+ ],
+ "go_verify_bench": [
+  {
+   "alg": "Ed25519",
+   "verify_median_us": 83.263,
+   "sign_median_us": 38.136
+  },
+  {
+   "alg": "ML-DSA-44",
+   "verify_median_us": 191.627,
+   "sign_median_us": 442.458
+  },
+  {
+   "alg": "ML-DSA-65",
+   "verify_median_us": 310.527,
+   "sign_median_us": 790.749
+  },
+  {
+   "alg": "ML-DSA-87",
+   "verify_median_us": 489.277,
+   "sign_median_us": 893.461
+  },
+  {
+   "alg": "Ed25519+ML-DSA-44",
+   "verify_median_us": 269.29,
+   "sign_median_us": 489.85
+  },
+  {
+   "alg": "Ed25519+ML-DSA-65",
+   "verify_median_us": 384.683,
+   "sign_median_us": 835.973
+  },
+  {
+   "alg": "Ed25519+ML-DSA-87",
+   "verify_median_us": 552.085,
+   "sign_median_us": 910.25
+  }
+ ],
+ "python_verify_us": {
+  "Ed25519": 184.79999999999998,
+  "ES256": 176.3,
+  "ML-DSA-44": 94.5,
+  "ML-DSA-65": 149.79999999999998,
+  "ML-DSA-87": 245.10000000000002,
+  "Ed25519+ML-DSA-44": 303.5,
+  "Ed25519+ML-DSA-65": 319.6,
+  "Ed25519+ML-DSA-87": 430.5
+ },
+ "archive_root": [
+  {
+   "alg": "Ed25519",
+   "assumption": "elliptic curve (not quantum-safe)",
+   "pub_bytes": 32,
+   "sig_bytes": 64,
+   "keygen_median_ms": 0.058971,
+   "sign_median_ms": 0.039675,
+   "verify_median_ms": 0.081394,
+   "n_sign": 500,
+   "n_verify": 500
+  },
+  {
+   "alg": "ML-DSA-87",
+   "assumption": "module lattices",
+   "pub_bytes": 2592,
+   "sig_bytes": 4627,
+   "keygen_median_ms": 0.58966,
+   "sign_median_ms": 0.85554,
+   "verify_median_ms": 0.468105,
+   "n_sign": 500,
+   "n_verify": 500
+  },
+  {
+   "alg": "SLH-DSA-SHA2-128s",
+   "assumption": "hash functions only",
+   "pub_bytes": 32,
+   "sig_bytes": 7856,
+   "keygen_median_ms": 68.172716,
+   "sign_median_ms": 535.824553,
+   "verify_median_ms": 0.530254,
+   "n_sign": 5,
+   "n_verify": 50
+  },
+  {
+   "alg": "SLH-DSA-SHA2-128f",
+   "assumption": "hash functions only",
+   "pub_bytes": 32,
+   "sig_bytes": 17088,
+   "keygen_median_ms": 1.091671,
+   "sign_median_ms": 26.55464,
+   "verify_median_ms": 1.488008,
+   "n_sign": 20,
+   "n_verify": 50
+  },
+  {
+   "alg": "SLH-DSA-SHAKE-128s",
+   "assumption": "hash functions only",
+   "pub_bytes": 32,
+   "sig_bytes": 7856,
+   "keygen_median_ms": 202.165122,
+   "sign_median_ms": 1499.355743,
+   "verify_median_ms": 1.468609,
+   "n_sign": 5,
+   "n_verify": 50
+  },
+  {
+   "alg": "SLH-DSA-SHAKE-128f",
+   "assumption": "hash functions only",
+   "pub_bytes": 32,
+   "sig_bytes": 17088,
+   "keygen_median_ms": 3.14258,
+   "sign_median_ms": 70.556559,
+   "verify_median_ms": 4.493221,
+   "n_sign": 20,
+   "n_verify": 50
+  },
+  {
+   "alg": "SLH-DSA-SHA2-192s",
+   "assumption": "hash functions only",
+   "pub_bytes": 48,
+   "sig_bytes": 16224,
+   "keygen_median_ms": 109.693438,
+   "sign_median_ms": 1138.02911,
+   "verify_median_ms": 0.994596,
+   "n_sign": 5,
+   "n_verify": 50
+  },
+  {
+   "alg": "SLH-DSA-SHA2-256s",
+   "assumption": "hash functions only",
+   "pub_bytes": 64,
+   "sig_bytes": 29792,
+   "keygen_median_ms": 66.407346,
+   "sign_median_ms": 1018.790591,
+   "verify_median_ms": 1.421366,
+   "n_sign": 5,
+   "n_verify": 50
+  },
+  {
+   "alg": "SLH-DSA-SHA2-256f",
+   "assumption": "hash functions only",
+   "pub_bytes": 64,
+   "sig_bytes": 49856,
+   "keygen_median_ms": 4.352846,
+   "sign_median_ms": 94.97006,
+   "verify_median_ms": 2.506777,
+   "n_sign": 20,
+   "n_verify": 50
+  }
+ ],
+ "quick": false
+}

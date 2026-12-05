@@ -1,0 +1,171 @@
+{
+  "generated_at": "2026-12-04T22:06:56.372Z",
+  "source_root": "~/pqcm-bench/run",
+  "files_read": [
+    "~/pqcm-bench/run/C/run1/txs.jsonl"
+  ],
+  "note": "Computed exclusively from txs.jsonl records.",
+  "per_run": [
+    {
+      "run_id": "Smx9j3obh-C-r1",
+      "condition": "C",
+      "run_index": 1,
+      "file": "~/pqcm-bench/run/C/run1/txs.jsonl",
+      "malformed_lines": 0,
+      "submitted": 500,
+      "committed": 500,
+      "warmup_count": 5,
+      "steady_count": 495,
+      "observed_worker_slots": 1,
+      "errors_by_class": {
+        "MVCC_READ_CONFLICT": 0,
+        "PHANTOM_READ_CONFLICT": 0,
+        "ENDORSEMENT_POLICY_FAILURE": 0,
+        "CHAINCODE_REJECT": 0,
+        "ENDORSE_MISMATCH": 0,
+        "GATEWAY_DEADLINE": 0,
+        "GATEWAY_UNAVAILABLE": 0,
+        "ORDERER_UNAVAILABLE": 0,
+        "COMMIT_TIMEOUT": 0,
+        "OTHER": 0
+      },
+      "unclassified": 0,
+      "error_total": 0,
+      "invariant_holds": true,
+      "latency_total_ms": {
+        "n": 495,
+        "mean": 511.0888068161618,
+        "p50": 488.164201,
+        "p95": 732.678845,
+        "p99": 1111.214498,
+        "min": 323.003299,
+        "max": 1731.078291
+      },
+      "latency_endorse_ms": {
+        "n": 495,
+        "median": 139.175206
+      },
+      "latency_order_commit_ms": {
+        "n": 495,
+        "median": 335.621866
+      },
+      "steady_state": {
+        "window_ms": 251880.828642,
+        "tps": 1.9572748059389005,
+        "retained_count": 494,
+        "dropped_drain_count": 1,
+        "drain_rule": "trailing `observed_worker_slots` completions excluded"
+      },
+      "suspect_low_steady_count": false
+    }
+  ],
+  "per_condition": {
+    "C": {
+      "condition": "C",
+      "runs": 1,
+      "n_total": 500,
+      "committed_total": 500,
+      "error_total": 0,
+      "errors_by_class_total": {
+        "MVCC_READ_CONFLICT": 0,
+        "PHANTOM_READ_CONFLICT": 0,
+        "ENDORSEMENT_POLICY_FAILURE": 0,
+        "CHAINCODE_REJECT": 0,
+        "ENDORSE_MISMATCH": 0,
+        "GATEWAY_DEADLINE": 0,
+        "GATEWAY_UNAVAILABLE": 0,
+        "ORDERER_UNAVAILABLE": 0,
+        "COMMIT_TIMEOUT": 0,
+        "OTHER": 0
+      },
+      "zero_event_upper_bounds": {
+        "MVCC_READ_CONFLICT": {
+          "rule_of_three_upper_pct": 0.6,
+          "wilson_upper_pct": 0.7624618530903362
+        },
+        "PHANTOM_READ_CONFLICT": {
+          "rule_of_three_upper_pct": 0.6,
+          "wilson_upper_pct": 0.7624618530903362
+        },
+        "ENDORSEMENT_POLICY_FAILURE": {
+          "rule_of_three_upper_pct": 0.6,
+          "wilson_upper_pct": 0.7624618530903362
+        },
+        "CHAINCODE_REJECT": {
+          "rule_of_three_upper_pct": 0.6,
+          "wilson_upper_pct": 0.7624618530903362
+        },
+        "ENDORSE_MISMATCH": {
+          "rule_of_three_upper_pct": 0.6,
+          "wilson_upper_pct": 0.7624618530903362
+        },
+        "GATEWAY_DEADLINE": {
+          "rule_of_three_upper_pct": 0.6,
+          "wilson_upper_pct": 0.7624618530903362
+        },
+        "GATEWAY_UNAVAILABLE": {
+          "rule_of_three_upper_pct": 0.6,
+          "wilson_upper_pct": 0.7624618530903362
+        },
+        "ORDERER_UNAVAILABLE": {
+          "rule_of_three_upper_pct": 0.6,
+          "wilson_upper_pct": 0.7624618530903362
+        },
+        "COMMIT_TIMEOUT": {
+          "rule_of_three_upper_pct": 0.6,
+          "wilson_upper_pct": 0.7624618530903362
+        },
+        "OTHER": {
+          "rule_of_three_upper_pct": 0.6,
+          "wilson_upper_pct": 0.7624618530903362
+        }
+      },
+      "invariant_holds_all_runs": true,
+      "per_run": [
+        {
+          "run_index": 1,
+          "submitted": 500,
+          "committed": 500,
+          "mean": 511.0888068161618,
+          "p50": 488.164201,
+          "p95": 732.678845,
+          "p99": 1111.214498,
+          "min": 323.003299,
+          "max": 1731.078291,
+          "endorse_median": 139.175206,
+          "order_commit_median": 335.621866,
+          "steady_tps": 1.9572748059389005,
+          "errors_by_class": {
+            "MVCC_READ_CONFLICT": 0,
+            "PHANTOM_READ_CONFLICT": 0,
+            "ENDORSEMENT_POLICY_FAILURE": 0,
+            "CHAINCODE_REJECT": 0,
+            "ENDORSE_MISMATCH": 0,
+            "GATEWAY_DEADLINE": 0,
+            "GATEWAY_UNAVAILABLE": 0,
+            "ORDERER_UNAVAILABLE": 0,
+            "COMMIT_TIMEOUT": 0,
+            "OTHER": 0
+          }
+        }
+      ],
+      "median_across_runs": {
+        "p50": 488.164201,
+        "steady_tps": 1.9572748059389005,
+        "mean": 511.0888068161618,
+        "p95": 732.678845,
+        "p99": 1111.214498,
+        "endorse_median": 139.175206,
+        "order_commit_median": 335.621866
+      },
+      "spread_across_runs": {
+        "p50_min": 488.164201,
+        "p50_max": 488.164201,
+        "p50_spread": 0,
+        "tps_min": 1.9572748059389005,
+        "tps_max": 1.9572748059389005,
+        "tps_spread": 0
+      }
+    }
+  }
+}

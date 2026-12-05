@@ -1,0 +1,556 @@
+{
+ "generated": "2026-12-03T18:50:28-0700",
+ "summary": {
+  "DEMONSTRATED": 28,
+  "PENDING": 1,
+  "GAP": 3
+ },
+ "rows": [
+  {
+   "framework": "IEC 62443-3-3",
+   "clause": "SR 1.2",
+   "asks": "Software process and device identification and authentication",
+   "mechanism": "Devices enrolled by a registrar; job statements accepted only from enrolled, unrevoked device keys",
+   "evidence": [
+    "demo:C8",
+    "demo:C9",
+    "anchor:B9"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": ""
+  },
+  {
+   "framework": "IEC 62443-3-3",
+   "clause": "SR 1.8",
+   "asks": "Public key infrastructure certificates",
+   "mechanism": "Log uses raw keys pinned by enrolment; Fabric MSP certificates remain ECDSA",
+   "evidence": [],
+   "status": "PENDING",
+   "missing": [],
+   "failed": [],
+   "note": "PQ X.509 in Fabric MSP not yet released (fabric-lib-go BCCSP only)"
+  },
+  {
+   "framework": "IEC 62443-3-3",
+   "clause": "SR 1.9",
+   "asks": "Strength of public key authentication",
+   "mechanism": "Hybrid Ed25519+ML-DSA-65 device signatures; both parts required; anti-stripping; same in Go 1.27",
+   "evidence": [
+    "demo:C4a",
+    "demo:C4b",
+    "demo:C5a",
+    "demo:C5b",
+    "go:P2G",
+    "go:G2P"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": ""
+  },
+  {
+   "framework": "IEC 62443-3-3",
+   "clause": "SR 2.8",
+   "asks": "Auditable events",
+   "mechanism": "Every enrolment, job, rating, anchor and archive is a signed log entry",
+   "evidence": [
+    "rq1:O0",
+    "rq1:EQ"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": ""
+  },
+  {
+   "framework": "IEC 62443-3-3",
+   "clause": "SR 2.11",
+   "asks": "Timestamps",
+   "mechanism": "Quorum of witness cosignature times; readers require fresh cosignatures; no back-dating",
+   "evidence": [
+    "renewal:R10",
+    "rq1:O3",
+    "renewal:R9"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": ""
+  },
+  {
+   "framework": "IEC 62443-3-3",
+   "clause": "SR 3.1",
+   "asks": "Communication integrity",
+   "mechanism": "Statements carry their own signatures; transport TLS key exchange measured",
+   "evidence": [
+    "tls:FABRIC",
+    "net:ERR0"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": "Integrity rests on signatures; TLS measured for confidentiality, see SR 4.1"
+  },
+  {
+   "framework": "IEC 62443-3-3",
+   "clause": "SR 3.4",
+   "asks": "Software and information integrity",
+   "mechanism": "Signed statements, evidence hashes, inclusion proofs; firmware integrity rests on the vendor's ECDSA bootloader",
+   "evidence": [
+    "demo:C1",
+    "demo:C2",
+    "rq1:O1"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": "Firmware side: see the CRA Part II(7) row"
+  },
+  {
+   "framework": "IEC 62443-3-3",
+   "clause": "SR 3.9",
+   "asks": "Protection of audit information",
+   "mechanism": "Witnessed log: deletion, rollback, split view and hidden entries detected; Fabric history anchored",
+   "evidence": [
+    "rq1:O2",
+    "rq1:O3",
+    "rq1:O4",
+    "rq1:O5",
+    "anchor:B2",
+    "anchor:B3",
+    "anchor:B4"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": ""
+  },
+  {
+   "framework": "IEC 62443-3-3",
+   "clause": "SR 4.1",
+   "asks": "Information confidentiality",
+   "mechanism": "HPKE ML-KEM-768+X25519 sealing of evidence; TLS between Fabric components is hybrid",
+   "evidence": [
+    "demo:B10",
+    "demo:C17",
+    "demo:C18",
+    "demo:C19",
+    "tls:FABRIC"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": ""
+  },
+  {
+   "framework": "IEC 62443-3-3",
+   "clause": "SR 4.1 (gap)",
+   "asks": "Information confidentiality: client hop",
+   "mechanism": "Node 18 SDK to peer negotiates classical x25519 (harvest-now-decrypt-later exposure)",
+   "evidence": [
+    "tls:SDK"
+   ],
+   "status": "GAP",
+   "missing": [],
+   "failed": [],
+   "note": "Fix: Fabric Gateway Go client or Node with OpenSSL >= 3.5, then re-capture"
+  },
+  {
+   "framework": "IEC 62443-3-3",
+   "clause": "SR 4.3",
+   "asks": "Use of cryptography",
+   "mechanism": "FIPS 203/204/205 portfolio with algorithm diversity (SCOPE \u00a72); crypto inventory (REPORT \u00a72)",
+   "evidence": [
+    "go:P2G",
+    "bench:HPKE"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": ""
+  },
+  {
+   "framework": "IEC 62443-3-3",
+   "clause": "SR 6.1",
+   "asks": "Audit log accessibility",
+   "mechanism": "Any auditor replays the log and recomputes registry and reputation",
+   "evidence": [
+    "demo:B9",
+    "rq1:O5"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": ""
+  },
+  {
+   "framework": "21 CFR Part 11",
+   "clause": "11.10(a)",
+   "asks": "Validation; ability to detect invalid or altered records",
+   "mechanism": "Scripted test suites (run.sh) with tamper rows",
+   "evidence": [
+    "demo:C1",
+    "demo:C2",
+    "rq1:O1",
+    "anchor:A6",
+    "renewal:R8"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": "PoC-level; formal computerized-system validation is out of scope"
+  },
+  {
+   "framework": "21 CFR Part 11",
+   "clause": "11.10(b)",
+   "asks": "Accurate and complete copies of records",
+   "mechanism": "Entries plus inclusion proofs reproduce the signed checkpoint; replay reproduces state",
+   "evidence": [
+    "demo:B8",
+    "demo:B9",
+    "rq1:O5"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": ""
+  },
+  {
+   "framework": "21 CFR Part 11",
+   "clause": "11.10(c)",
+   "asks": "Protection of records throughout the retention period",
+   "mechanism": "PQ archive of legacy records; evidence renewal across algorithm retirements",
+   "evidence": [
+    "demo:A1",
+    "demo:C3b",
+    "renewal:R2",
+    "renewal:R4",
+    "renewal:R6",
+    "renewal:R7"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": ""
+  },
+  {
+   "framework": "21 CFR Part 11",
+   "clause": "11.10(e)",
+   "asks": "Secure, time-stamped audit trails; changes do not obscure prior records",
+   "mechanism": "Append-only witnessed log; witnessed time; rewrites and rollbacks detected",
+   "evidence": [
+    "rq1:O2",
+    "rq1:O3",
+    "rq1:O4",
+    "renewal:R10"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": ""
+  },
+  {
+   "framework": "21 CFR Part 11",
+   "clause": "11.10(f)",
+   "asks": "Operational checks enforcing permitted sequencing",
+   "mechanism": "Lifecycle rules: certified design before job, one job per asset, no replay",
+   "evidence": [
+    "demo:C6",
+    "demo:C7",
+    "demo:C10"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": "Live job-open-before-print is the JMMP T2+L recorder"
+  },
+  {
+   "framework": "21 CFR Part 11",
+   "clause": "11.10(h)",
+   "asks": "Device checks for the validity of data input sources",
+   "mechanism": "Device registry (enrolled, revoked); TPM-bound key at T3 is still ECDSA",
+   "evidence": [
+    "demo:C8",
+    "demo:C9"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": "PQ T3 pending (TPM-sealed ML-DSA seed; SLB 9672 has no ML-DSA keys)"
+  },
+  {
+   "framework": "21 CFR Part 11",
+   "clause": "11.30",
+   "asks": "Open systems: encryption and digital signature standards",
+   "mechanism": "ML-KEM sealing and ML-DSA signatures (FIPS 203/204)",
+   "evidence": [
+    "demo:B10",
+    "demo:C4a",
+    "go:P2G"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": ""
+  },
+  {
+   "framework": "21 CFR Part 11",
+   "clause": "11.70",
+   "asks": "Signatures linked to records so they cannot be excised or copied",
+   "mechanism": "Signed statement binds asset, design and evidence hash; replay onto another asset refused",
+   "evidence": [
+    "demo:C6",
+    "rq1:EQ"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": "Device signatures support record integrity; Part 11 e-signatures of people are separate"
+  },
+  {
+   "framework": "AS9100D",
+   "clause": "8.5.2",
+   "asks": "Identification and traceability",
+   "mechanism": "Extends the Electronics mapping: hybrid-signed job statements bound to asset and design; Fabric anchoring",
+   "evidence": [
+    "demo:B1",
+    "demo:C10",
+    "anchor:B1"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": "Electronics 2026, Table (regmap) is the classical baseline"
+  },
+  {
+   "framework": "ISO 13485:2016",
+   "clause": "7.5.9",
+   "asks": "Traceability (medical devices)",
+   "mechanism": "Same mechanisms as AS9100D 8.5.2, plus long-term renewal for implant-lifetime records",
+   "evidence": [
+    "demo:B1",
+    "renewal:R6"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": ""
+  },
+  {
+   "framework": "EU CRA Annex I",
+   "clause": "Part I (2)(d)",
+   "asks": "Protection from unauthorised access",
+   "mechanism": "Enrolment, signed statements, witness quorum",
+   "evidence": [
+    "demo:C8",
+    "rq1:O4"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": ""
+  },
+  {
+   "framework": "EU CRA Annex I",
+   "clause": "Part I (2)(e)",
+   "asks": "Confidentiality by state-of-the-art encryption",
+   "mechanism": "HPKE ML-KEM sealing; Fabric TLS hybrid",
+   "evidence": [
+    "demo:B10",
+    "tls:FABRIC"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": "Client hop gap: see SR 4.1 (gap)"
+  },
+  {
+   "framework": "EU CRA Annex I",
+   "clause": "Part I (2)(f)",
+   "asks": "Integrity of data, commands, programs and configuration; report corruptions",
+   "mechanism": "Signed statements; witnesses refuse inconsistent checkpoints; conflicting anchors kept as fork evidence",
+   "evidence": [
+    "rq1:O1",
+    "rq1:O4",
+    "anchor:B6"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": ""
+  },
+  {
+   "framework": "EU CRA Annex I",
+   "clause": "Part I (2)(l)",
+   "asks": "Record and monitor relevant internal activity",
+   "mechanism": "The witnessed log is the activity record",
+   "evidence": [
+    "rq1:O0",
+    "net:ERR0"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": ""
+  },
+  {
+   "framework": "EU CRA Annex I",
+   "clause": "Part I (2)(c) / Part II (7)",
+   "asks": "Security updates and their secure distribution",
+   "mechanism": "CORE One firmware is ECDSA + SHA-256 signed (classical); migration must be signed under the old key before Q-day",
+   "evidence": [],
+   "status": "GAP",
+   "missing": [],
+   "failed": [],
+   "note": "Vendor-side; see the firmware inventory in RQ3_MAPPING.md"
+  },
+  {
+   "framework": "CNSA 2.0",
+   "clause": "Signatures",
+   "asks": "ML-DSA-87 for signatures",
+   "mechanism": "ML-DSA-87 supported (archive root, renewal); devices currently ML-DSA-65",
+   "evidence": [
+    "renewal:R4",
+    "go:P2G"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": "Switch devices to ML-DSA-87 only where a contract requires CNSA 2.0"
+  },
+  {
+   "framework": "CNSA 2.0",
+   "clause": "Key establishment",
+   "asks": "ML-KEM-1024",
+   "mechanism": "HPKE ML-KEM-1024+P-384 suite measured",
+   "evidence": [
+    "bench:HPKE"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": ""
+  },
+  {
+   "framework": "CNSA 2.0",
+   "clause": "Firmware signing",
+   "asks": "LMS/XMSS for software and firmware signing",
+   "mechanism": "Not implemented here; CORE One firmware uses ECDSA",
+   "evidence": [],
+   "status": "GAP",
+   "missing": [],
+   "failed": [],
+   "note": "Vendor-side; NSS acquisitions from 1 Jan 2027"
+  },
+  {
+   "framework": "EU DPP (ESPR)",
+   "clause": "Forward-looking",
+   "asks": "Authentic product data available over the product lifetime",
+   "mechanism": "PQ-signed statements, anchoring and evidence renewal",
+   "evidence": [
+    "renewal:R6",
+    "anchor:B1"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": "AM parts are not yet a DPP product group"
+  },
+  {
+   "framework": "High-rate telemetry",
+   "clause": "RQ2",
+   "asks": "Attest in-situ monitoring data used for qualification",
+   "mechanism": "Merkle-batched checkpoints on real 100 kHz / 10 kHz NIST data",
+   "evidence": [
+    "rq2:PROOFS"
+   ],
+   "status": "DEMONSTRATED",
+   "missing": [],
+   "failed": [],
+   "note": "Pi 5 timings and live prints pending (hardware)"
+  }
+ ],
+ "evidence_available": [
+  "anchor:A1",
+  "anchor:A2",
+  "anchor:A3",
+  "anchor:A4",
+  "anchor:A5",
+  "anchor:A6",
+  "anchor:B1",
+  "anchor:B2",
+  "anchor:B3",
+  "anchor:B4",
+  "anchor:B5",
+  "anchor:B6",
+  "anchor:B7",
+  "anchor:B8",
+  "anchor:B9",
+  "bench:HPKE",
+  "demo:A1",
+  "demo:A2",
+  "demo:A3",
+  "demo:A4",
+  "demo:B1",
+  "demo:B10",
+  "demo:B2",
+  "demo:B3",
+  "demo:B4",
+  "demo:B5",
+  "demo:B6",
+  "demo:B7",
+  "demo:B8",
+  "demo:B9",
+  "demo:C1",
+  "demo:C10",
+  "demo:C11",
+  "demo:C12",
+  "demo:C13",
+  "demo:C14",
+  "demo:C15",
+  "demo:C16",
+  "demo:C17",
+  "demo:C18",
+  "demo:C19",
+  "demo:C2",
+  "demo:C3a",
+  "demo:C3b",
+  "demo:C4a",
+  "demo:C4b",
+  "demo:C5a",
+  "demo:C5b",
+  "demo:C6",
+  "demo:C7",
+  "demo:C8",
+  "demo:C9",
+  "go:G2P",
+  "go:P2G",
+  "net:ERR0",
+  "renewal:R1",
+  "renewal:R10",
+  "renewal:R2",
+  "renewal:R3",
+  "renewal:R4",
+  "renewal:R5",
+  "renewal:R6",
+  "renewal:R7",
+  "renewal:R8",
+  "renewal:R9",
+  "rq1:EQ",
+  "rq1:K0",
+  "rq1:K1",
+  "rq1:K2",
+  "rq1:K3",
+  "rq1:O0",
+  "rq1:O1",
+  "rq1:O2",
+  "rq1:O3",
+  "rq1:O4",
+  "rq1:O5",
+  "rq2:PROOFS",
+  "tls:FABRIC",
+  "tls:SDK"
+ ]
+}

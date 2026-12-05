@@ -1,0 +1,394 @@
+{
+ "generated": "2026-12-03T13:57:13-0700",
+ "testbed": "four-org LAN testbed (D1-D4), Fabric v3.1.4 peers, host networking",
+ "method": "tcpdump on D1 (port 7051; LAN capture filtered to D2, loopback capture for the SDK), ~10 s each, while running read-only triggers; ClientHello/ServerHello parsed by poc/tls_groups.py; raw captures deleted after parsing",
+ "versions": {
+  "fabric_peer_4org": "v3.1.4, Go 1.26.0 (peer version in peer0.org1)",
+  "fabric_peer_single_host_image": "v3.1.0, Go 1.24.0 (not captured)",
+  "node_sdk_D1": "Node 18.20.8, OpenSSL 3.0.16",
+  "openssl_D1": "3.0.13"
+ },
+ "connections": [
+  {
+   "client": "D1:55776",
+   "server": "D2:7051",
+   "offered": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768",
+    "SecP384r1MLKEM1024",
+    "x25519",
+    "secp256r1",
+    "secp384r1",
+    "secp521r1"
+   ],
+   "key_shares": [
+    "X25519MLKEM768 (1216 B)",
+    "x25519 (32 B)"
+   ],
+   "versions": [
+    "0x0304",
+    "0x0303"
+   ],
+   "hello_retry_request": false,
+   "cipher_suite": "TLS_AES_128_GCM_SHA256",
+   "selected_group": "X25519MLKEM768",
+   "version": "0x0304",
+   "selected_is_pq_hybrid_or_pq": true,
+   "server_share_bytes": 1120,
+   "capture": "lan",
+   "label": "Fabric CLI (peer v3.1.4, Go 1.26) -> peer0.org2, cross-machine"
+  },
+  {
+   "client": "D1:55790",
+   "server": "D2:7051",
+   "offered": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768",
+    "SecP384r1MLKEM1024",
+    "x25519",
+    "secp256r1",
+    "secp384r1",
+    "secp521r1"
+   ],
+   "key_shares": [
+    "X25519MLKEM768 (1216 B)",
+    "x25519 (32 B)"
+   ],
+   "versions": [
+    "0x0304",
+    "0x0303"
+   ],
+   "hello_retry_request": false,
+   "cipher_suite": "TLS_AES_128_GCM_SHA256",
+   "selected_group": "X25519MLKEM768",
+   "version": "0x0304",
+   "selected_is_pq_hybrid_or_pq": true,
+   "server_share_bytes": 1120,
+   "capture": "lan",
+   "label": "Fabric CLI (peer v3.1.4, Go 1.26) -> peer0.org2, cross-machine"
+  },
+  {
+   "client": "D1:55806",
+   "server": "D2:7051",
+   "offered": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768",
+    "SecP384r1MLKEM1024",
+    "x25519",
+    "secp256r1",
+    "secp384r1",
+    "secp521r1"
+   ],
+   "key_shares": [
+    "X25519MLKEM768 (1216 B)",
+    "x25519 (32 B)"
+   ],
+   "versions": [
+    "0x0304",
+    "0x0303"
+   ],
+   "hello_retry_request": false,
+   "cipher_suite": "TLS_AES_128_GCM_SHA256",
+   "selected_group": "X25519MLKEM768",
+   "version": "0x0304",
+   "selected_is_pq_hybrid_or_pq": true,
+   "server_share_bytes": 1120,
+   "capture": "lan",
+   "label": "Fabric CLI (peer v3.1.4, Go 1.26) -> peer0.org2, cross-machine"
+  },
+  {
+   "client": "D1:55814",
+   "server": "D2:7051",
+   "offered": [
+    "x25519",
+    "secp256r1",
+    "x448",
+    "secp521r1",
+    "secp384r1",
+    "0x0100",
+    "0x0101",
+    "0x0102",
+    "0x0103",
+    "0x0104"
+   ],
+   "key_shares": [
+    "x25519 (32 B)"
+   ],
+   "versions": [
+    "0x0304",
+    "0x0303"
+   ],
+   "hello_retry_request": false,
+   "cipher_suite": "TLS_AES_128_GCM_SHA256",
+   "selected_group": "x25519",
+   "version": "0x0304",
+   "selected_is_pq_hybrid_or_pq": false,
+   "server_share_bytes": 32,
+   "capture": "lan",
+   "label": "control: openssl s_client (OpenSSL 3.0.13) -> peer0.org2"
+  },
+  {
+   "client": "D1:49322",
+   "server": "D1:7051",
+   "offered": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768",
+    "SecP384r1MLKEM1024",
+    "x25519",
+    "secp256r1",
+    "secp384r1",
+    "secp521r1"
+   ],
+   "key_shares": [
+    "X25519MLKEM768 (1216 B)",
+    "x25519 (32 B)"
+   ],
+   "versions": [
+    "0x0304",
+    "0x0303"
+   ],
+   "hello_retry_request": false,
+   "cipher_suite": "TLS_AES_128_GCM_SHA256",
+   "selected_group": "X25519MLKEM768",
+   "version": "0x0304",
+   "selected_is_pq_hybrid_or_pq": true,
+   "server_share_bytes": 1120,
+   "capture": "loopback",
+   "label": "Go TLS client on D1 host with the Fabric CLI fingerprint (likely the lab-show sampler; not verified) -> peer0.org1"
+  },
+  {
+   "client": "D1:49324",
+   "server": "D1:7051",
+   "offered": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768",
+    "SecP384r1MLKEM1024",
+    "x25519",
+    "secp256r1",
+    "secp384r1",
+    "secp521r1"
+   ],
+   "key_shares": [
+    "X25519MLKEM768 (1216 B)",
+    "x25519 (32 B)"
+   ],
+   "versions": [
+    "0x0304",
+    "0x0303"
+   ],
+   "hello_retry_request": false,
+   "cipher_suite": "TLS_AES_128_GCM_SHA256",
+   "selected_group": "X25519MLKEM768",
+   "version": "0x0304",
+   "selected_is_pq_hybrid_or_pq": true,
+   "server_share_bytes": 1120,
+   "capture": "loopback",
+   "label": "Go TLS client on D1 host with the Fabric CLI fingerprint (likely the lab-show sampler; not verified) -> peer0.org1"
+  },
+  {
+   "client": "127.0.0.1:46134",
+   "server": "127.0.0.1:7051",
+   "offered": [
+    "x25519",
+    "secp256r1",
+    "x448",
+    "secp521r1",
+    "secp384r1",
+    "ffdhe2048",
+    "ffdhe3072",
+    "ffdhe4096",
+    "ffdhe6144",
+    "ffdhe8192"
+   ],
+   "key_shares": [
+    "x25519 (32 B)"
+   ],
+   "versions": [
+    "0x0304",
+    "0x0303"
+   ],
+   "hello_retry_request": false,
+   "cipher_suite": "TLS_AES_128_GCM_SHA256",
+   "selected_group": "x25519",
+   "version": "0x0304",
+   "selected_is_pq_hybrid_or_pq": false,
+   "server_share_bytes": 32,
+   "capture": "loopback",
+   "label": "Node SDK q.js (Node 18.20.8, OpenSSL 3.0.16) -> peer0.org1 via localhost"
+  },
+  {
+   "client": "D1:49338",
+   "server": "D1:7051",
+   "offered": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768",
+    "SecP384r1MLKEM1024",
+    "x25519",
+    "secp256r1",
+    "secp384r1",
+    "secp521r1"
+   ],
+   "key_shares": [
+    "X25519MLKEM768 (1216 B)",
+    "x25519 (32 B)"
+   ],
+   "versions": [
+    "0x0304",
+    "0x0303"
+   ],
+   "hello_retry_request": false,
+   "cipher_suite": "TLS_AES_128_GCM_SHA256",
+   "selected_group": "X25519MLKEM768",
+   "version": "0x0304",
+   "selected_is_pq_hybrid_or_pq": true,
+   "server_share_bytes": 1120,
+   "capture": "loopback",
+   "label": "Go TLS client on D1 host with the Fabric CLI fingerprint (likely the lab-show sampler; not verified) -> peer0.org1"
+  },
+  {
+   "client": "D1:49354",
+   "server": "D1:7051",
+   "offered": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768",
+    "SecP384r1MLKEM1024",
+    "x25519",
+    "secp256r1",
+    "secp384r1",
+    "secp521r1"
+   ],
+   "key_shares": [
+    "X25519MLKEM768 (1216 B)",
+    "x25519 (32 B)"
+   ],
+   "versions": [
+    "0x0304",
+    "0x0303"
+   ],
+   "hello_retry_request": false,
+   "cipher_suite": "TLS_AES_128_GCM_SHA256",
+   "selected_group": "X25519MLKEM768",
+   "version": "0x0304",
+   "selected_is_pq_hybrid_or_pq": true,
+   "server_share_bytes": 1120,
+   "capture": "loopback",
+   "label": "Go TLS client on D1 host with the Fabric CLI fingerprint (likely the lab-show sampler; not verified) -> peer0.org1"
+  },
+  {
+   "client": "D1:34778",
+   "server": "D1:7051",
+   "offered": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768",
+    "SecP384r1MLKEM1024",
+    "x25519",
+    "secp256r1",
+    "secp384r1",
+    "secp521r1"
+   ],
+   "key_shares": [
+    "X25519MLKEM768 (1216 B)",
+    "x25519 (32 B)"
+   ],
+   "versions": [
+    "0x0304",
+    "0x0303"
+   ],
+   "hello_retry_request": false,
+   "cipher_suite": "TLS_AES_128_GCM_SHA256",
+   "selected_group": "X25519MLKEM768",
+   "version": "0x0304",
+   "selected_is_pq_hybrid_or_pq": true,
+   "server_share_bytes": 1120,
+   "capture": "loopback",
+   "label": "Go TLS client on D1 host with the Fabric CLI fingerprint (likely the lab-show sampler; not verified) -> peer0.org1"
+  },
+  {
+   "client": "D1:34794",
+   "server": "D1:7051",
+   "offered": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768",
+    "SecP384r1MLKEM1024",
+    "x25519",
+    "secp256r1",
+    "secp384r1",
+    "secp521r1"
+   ],
+   "key_shares": [
+    "X25519MLKEM768 (1216 B)",
+    "x25519 (32 B)"
+   ],
+   "versions": [
+    "0x0304",
+    "0x0303"
+   ],
+   "hello_retry_request": false,
+   "cipher_suite": "TLS_AES_128_GCM_SHA256",
+   "selected_group": "X25519MLKEM768",
+   "version": "0x0304",
+   "selected_is_pq_hybrid_or_pq": true,
+   "server_share_bytes": 1120,
+   "capture": "loopback",
+   "label": "Go TLS client on D1 host with the Fabric CLI fingerprint (likely the lab-show sampler; not verified) -> peer0.org1"
+  },
+  {
+   "client": "D1:34796",
+   "server": "D1:7051",
+   "offered": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768",
+    "SecP384r1MLKEM1024",
+    "x25519",
+    "secp256r1",
+    "secp384r1",
+    "secp521r1"
+   ],
+   "key_shares": [
+    "X25519MLKEM768 (1216 B)",
+    "x25519 (32 B)"
+   ],
+   "versions": [
+    "0x0304",
+    "0x0303"
+   ],
+   "hello_retry_request": false,
+   "cipher_suite": "TLS_AES_128_GCM_SHA256",
+   "selected_group": "X25519MLKEM768",
+   "version": "0x0304",
+   "selected_is_pq_hybrid_or_pq": true,
+   "server_share_bytes": 1120,
+   "capture": "loopback",
+   "label": "Go TLS client on D1 host with the Fabric CLI fingerprint (likely the lab-show sampler; not verified) -> peer0.org1"
+  },
+  {
+   "client": "D1:34804",
+   "server": "D1:7051",
+   "offered": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768",
+    "SecP384r1MLKEM1024",
+    "x25519",
+    "secp256r1",
+    "secp384r1",
+    "secp521r1"
+   ],
+   "key_shares": [
+    "X25519MLKEM768 (1216 B)",
+    "x25519 (32 B)"
+   ],
+   "versions": [
+    "0x0304",
+    "0x0303"
+   ],
+   "hello_retry_request": false,
+   "cipher_suite": "TLS_AES_128_GCM_SHA256",
+   "selected_group": "X25519MLKEM768",
+   "version": "0x0304",
+   "selected_is_pq_hybrid_or_pq": true,
+   "server_share_bytes": 1120,
+   "capture": "loopback",
+   "label": "Go TLS client on D1 host with the Fabric CLI fingerprint (likely the lab-show sampler; not verified) -> peer0.org1"
+  }
+ ]
+}

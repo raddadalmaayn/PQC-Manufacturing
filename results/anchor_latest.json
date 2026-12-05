@@ -1,0 +1,174 @@
+{
+ "generated": "2026-12-03T23:32:04-0700",
+ "environment": {
+  "python": "3.12.3",
+  "cryptography": "51.0.0",
+  "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700H",
+  "machine": "x86_64"
+ },
+ "rows": [
+  {
+   "id": "A1",
+   "check": "am-unified/mychannel block 8: orderer signature verifies, anchored, re-verified",
+   "expected": "ACCEPT",
+   "observed": "ACCEPT",
+   "pass": true,
+   "detail": "04d1d0de84a287f2"
+  },
+  {
+   "id": "A2",
+   "check": "am-unified/mychannel-50ms block 23215: orderer signature verifies, anchored, re-verified",
+   "expected": "ACCEPT",
+   "observed": "ACCEPT",
+   "pass": true,
+   "detail": "459eaffb23c8d08f"
+  },
+  {
+   "id": "A3",
+   "check": "am-unified/mychannel-restored block 24971: orderer signature verifies, anchored, re-verified",
+   "expected": "ACCEPT",
+   "observed": "ACCEPT",
+   "pass": true,
+   "detail": "f12cd93cfe3cbb2f"
+  },
+  {
+   "id": "A4",
+   "check": "am-unified/amchannel-genesis block 0: genesis (unsigned), anchored, re-verified",
+   "expected": "ACCEPT",
+   "observed": "ACCEPT",
+   "pass": true,
+   "detail": "926304074014efe6"
+  },
+  {
+   "id": "A5",
+   "check": "rg/rgchannel block 150: orderer signature verifies, anchored, re-verified",
+   "expected": "ACCEPT",
+   "observed": "ACCEPT",
+   "pass": true,
+   "detail": "a445672c226258fc"
+  },
+  {
+   "id": "A6",
+   "check": "am-unified/mychannel: one byte changed inside the anchored block",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "pass": true,
+   "detail": "block 8: header hash differs from its PQ anchor"
+  },
+  {
+   "id": "B1",
+   "check": "honest chain of 230 blocks vs anchors every 50",
+   "expected": "ACCEPT",
+   "observed": "ACCEPT",
+   "pass": true,
+   "detail": "covered up to block 199"
+  },
+  {
+   "id": "B2",
+   "check": "Q-day rewrite of block 120, all later blocks re-linked",
+   "expected": "DETECTED",
+   "observed": "DETECTED",
+   "pass": true,
+   "detail": "block 149: header hash differs from its PQ anchor"
+  },
+  {
+   "id": "B3",
+   "check": "Q-day rewrite of block 190, all later blocks re-linked",
+   "expected": "DETECTED",
+   "observed": "DETECTED",
+   "pass": true,
+   "detail": "block 199: header hash differs from its PQ anchor"
+  },
+  {
+   "id": "B4",
+   "check": "Q-day rewrite of block 5, all later blocks re-linked",
+   "expected": "DETECTED",
+   "observed": "DETECTED",
+   "pass": true,
+   "detail": "block 49: header hash differs from its PQ anchor"
+  },
+  {
+   "id": "B5",
+   "check": "rewrite of block 215, after the last anchor (199)",
+   "expected": "MISSED",
+   "observed": "MISSED",
+   "pass": true,
+   "detail": "exposure window = one anchoring interval"
+  },
+  {
+   "id": "B6",
+   "check": "another org anchors a different block 149 (fork)",
+   "expected": "RECORDED",
+   "observed": "RECORDED",
+   "pass": true,
+   "detail": "anchored; FORK EVIDENCE: conflicts with an earlier anchor for this block"
+  },
+  {
+   "id": "B7",
+   "check": "anchor whose header_hash does not match its fields",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "B8",
+   "check": "agent anchors an older block than its last anchor",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "B9",
+   "check": "unenrolled agent submits an anchor",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "forks_recorded": [
+  {
+   "channel": "synthetic/amchannel",
+   "number": 149,
+   "hashes": [
+    "f28bd2fafdb79dcd8a67e3378085b46609ddb509f953e080da8362d221fc3417",
+    "03142576b7f8c3b51ff600ba90d6400a97bd0b0c94c3d5de1c20de2a4042fddf"
+   ],
+   "agent": "ANC:994de577f9b3d3b6"
+  }
+ ],
+ "anchor_entry_bytes": {
+  "json_hex": 11126,
+  "compact_estimate": 3716
+ },
+ "cost": [
+  {
+   "interval": "every 10 s",
+   "anchors_per_year": 3153600,
+   "MB_per_year_json_hex": 35087.0,
+   "MB_per_year_compact": 11718.8
+  },
+  {
+   "interval": "every minute",
+   "anchors_per_year": 525600,
+   "MB_per_year_json_hex": 5847.8,
+   "MB_per_year_compact": 1953.1
+  },
+  {
+   "interval": "every 10 min",
+   "anchors_per_year": 52560,
+   "MB_per_year_json_hex": 584.8,
+   "MB_per_year_compact": 195.3
+  },
+  {
+   "interval": "every hour",
+   "anchors_per_year": 8760,
+   "MB_per_year_json_hex": 97.5,
+   "MB_per_year_compact": 32.6
+  }
+ ],
+ "notes": "Part A uses real blocks; Part B header hashes use Fabric's exact format over synthetic block data. Cost is computed from the measured entry size, not measured over a year. Compact = statement + hybrid signature, signer key by reference."
+}

@@ -1,0 +1,315 @@
+{
+ "generated": "2026-12-03T01:45:05-0700",
+ "environment": {
+  "python": "3.12.3",
+  "cryptography": "51.0.0",
+  "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700H",
+  "machine": "x86_64"
+ },
+ "device_alg": "Ed25519+ML-DSA-65",
+ "log_alg": "ML-DSA-44",
+ "witness_alg": "ML-DSA-44",
+ "archive_alg": "ML-DSA-87",
+ "seal_suite": "hybrid-768",
+ "quorum": "2 of 3",
+ "log_size": 21,
+ "rows": [
+  {
+   "id": "A1",
+   "scenario": "archive bundle_cube_done.json (Ed25519 sig valid, Fabric commitment MATCH)",
+   "expected": "ACCEPT",
+   "observed": "ACCEPT",
+   "pass": true,
+   "detail": "43dd3e476543d8bc"
+  },
+  {
+   "id": "A2",
+   "scenario": "archive bundle_cube_anomaly.json (Ed25519 sig valid, Fabric commitment no value logged)",
+   "expected": "ACCEPT",
+   "observed": "ACCEPT",
+   "pass": true,
+   "detail": "142d56af90ada16d"
+  },
+  {
+   "id": "A3",
+   "scenario": "archive bundle_cube_repeat.json (Ed25519 sig valid, Fabric commitment no value logged)",
+   "expected": "ACCEPT",
+   "observed": "ACCEPT",
+   "pass": true,
+   "detail": "46371d947e64b2d2"
+  },
+  {
+   "id": "A4",
+   "scenario": "archive bundle_bracket_done.json (Ed25519 sig valid, Fabric commitment no value logged)",
+   "expected": "ACCEPT",
+   "observed": "ACCEPT",
+   "pass": true,
+   "detail": "8e0cba768820a373"
+  },
+  {
+   "id": "B1",
+   "scenario": "record PRINT_JOB PART-CUBE-001 (rating 0.7339)",
+   "expected": "ACCEPT",
+   "observed": "ACCEPT",
+   "pass": true,
+   "detail": "print job recorded"
+  },
+  {
+   "id": "B2",
+   "scenario": "record PRINT_JOB PART-CUBE-002 (rating 0.7153)",
+   "expected": "ACCEPT",
+   "observed": "ACCEPT",
+   "pass": true,
+   "detail": "print job recorded"
+  },
+  {
+   "id": "B3",
+   "scenario": "record PRINT_JOB PART-CUBE-003 (rating 0.9618)",
+   "expected": "ACCEPT",
+   "observed": "ACCEPT",
+   "pass": true,
+   "detail": "print job recorded"
+  },
+  {
+   "id": "B4",
+   "scenario": "record PRINT_JOB PART-BRACKET-001 (rating 0.908)",
+   "expected": "ACCEPT",
+   "observed": "ACCEPT",
+   "pass": true,
+   "detail": "print job recorded"
+  },
+  {
+   "id": "B5",
+   "scenario": "customer rating on PART-CUBE-001 (SYNTHETIC value 0.9)",
+   "expected": "ACCEPT",
+   "observed": "ACCEPT",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "B6",
+   "scenario": "customer rating on PART-CUBE-002 (SYNTHETIC value 0.4)",
+   "expected": "ACCEPT",
+   "observed": "ACCEPT",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "B7",
+   "scenario": "auditor accepts checkpoint (quorum 2 of 3 ML-DSA-44 witnesses)",
+   "expected": "ACCEPT",
+   "observed": "ACCEPT",
+   "pass": true,
+   "detail": "3 witness cosignatures"
+  },
+  {
+   "id": "B8",
+   "scenario": "inclusion proofs verify for all 4 job statements",
+   "expected": "ACCEPT",
+   "observed": "ACCEPT",
+   "pass": true,
+   "detail": "160 B proof at size 17"
+  },
+  {
+   "id": "B9",
+   "scenario": "auditor replays the log: same root, same reputation",
+   "expected": "ACCEPT",
+   "observed": "ACCEPT",
+   "pass": true,
+   "detail": "replay matches checkpoint"
+  },
+  {
+   "id": "B10",
+   "scenario": "auditor opens sealed evidence; hashes match signed statements",
+   "expected": "ACCEPT",
+   "observed": "ACCEPT",
+   "pass": true,
+   "detail": "+1136 B per bundle"
+  },
+  {
+   "id": "C1",
+   "scenario": "edit one telemetry sample in the evidence",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "pass": true,
+   "detail": "evidence hash != signed statement"
+  },
+  {
+   "id": "C2",
+   "scenario": "inflate quality in a signed job statement",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "pass": true,
+   "detail": "statement signature invalid"
+  },
+  {
+   "id": "C3a",
+   "scenario": "Q-day: forged Ed25519 bundle vs the v1 verifier (today)",
+   "expected": "ACCEPT",
+   "observed": "ACCEPT",
+   "pass": true,
+   "detail": "classical sig alone is forgeable"
+  },
+  {
+   "id": "C3b",
+   "scenario": "Q-day: same forgery vs PQ archive (anchored before Q-day)",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "pass": true,
+   "detail": "hash not in ML-DSA-87 archive"
+  },
+  {
+   "id": "C4a",
+   "scenario": "Q-day: hybrid forgery, valid Ed25519 + zero ML-DSA part",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "pass": true,
+   "detail": "statement signature invalid"
+  },
+  {
+   "id": "C4b",
+   "scenario": "Q-day: hybrid forgery, valid Ed25519 + borrowed ML-DSA part",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "pass": true,
+   "detail": "statement signature invalid"
+  },
+  {
+   "id": "C5a",
+   "scenario": "strip ML-DSA, present Ed25519 part alone (sig check)",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "pass": true,
+   "detail": "component signs the composite label"
+  },
+  {
+   "id": "C5b",
+   "scenario": "Ed25519-only statement under require_pq policy",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "pass": true,
+   "detail": "signer alg Ed25519 is not quantum-safe"
+  },
+  {
+   "id": "C6",
+   "scenario": "replay a recorded bundle onto another asset",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "pass": true,
+   "detail": "evidence already recorded (replay)"
+  },
+  {
+   "id": "C7",
+   "scenario": "resubmit an already-recorded job entry",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "pass": true,
+   "detail": "evidence already recorded (replay)"
+  },
+  {
+   "id": "C8",
+   "scenario": "job signed by an unenrolled device",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "pass": true,
+   "detail": "device not enrolled"
+  },
+  {
+   "id": "C9",
+   "scenario": "job signed by a revoked device",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "pass": true,
+   "detail": "device revoked"
+  },
+  {
+   "id": "C10",
+   "scenario": "claim compliance for a substituted design",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "pass": true,
+   "detail": "claims compliance for a design that is not the certified one"
+  },
+  {
+   "id": "C11",
+   "scenario": "operator rates itself",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "pass": true,
+   "detail": "self-rating"
+  },
+  {
+   "id": "C12",
+   "scenario": "honest growth: witnesses cosign via consistency proof",
+   "expected": "ACCEPT",
+   "observed": "ACCEPT",
+   "pass": true,
+   "detail": "3 witness cosignatures"
+  },
+  {
+   "id": "C13",
+   "scenario": "operator rewrites one archived entry and re-signs",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "pass": true,
+   "detail": "NOT append-only: 21->23 consistency proof fails"
+  },
+  {
+   "id": "C14",
+   "scenario": "split view: same size, two roots, both log-signed",
+   "expected": "DETECTED",
+   "observed": "DETECTED",
+   "pass": true,
+   "detail": "the pair is a transferable proof of misbehaviour"
+  },
+  {
+   "id": "C15",
+   "scenario": "operator publishes an inflated reputation score",
+   "expected": "DETECTED",
+   "observed": "DETECTED",
+   "pass": true,
+   "detail": "replay gives 0.6964, claim 0.99"
+  },
+  {
+   "id": "C16",
+   "scenario": "operator omits one entry when serving the log",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "pass": true,
+   "detail": "entries do not reproduce the checkpoint root"
+  },
+  {
+   "id": "C17",
+   "scenario": "open sealed evidence with another key",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "C18",
+   "scenario": "flip one ciphertext bit",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "C19",
+   "scenario": "relabel sealed evidence to another asset",
+   "expected": "REJECT",
+   "observed": "REJECT",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "reputation_replayed": {
+  "ACT:b74930d01948cbd0": {
+   "compliance": 0.833333,
+   "delivery": 0.562633,
+   "quality": 0.696388
+  }
+ },
+ "note": "Real Ender-3 telemetry re-attested under fresh PQ keys; customer ratings synthetic; Q-day modelled as possession of the classical key."
+}

@@ -1,0 +1,109 @@
+{
+ "tag": "B50",
+ "generated": "2026-12-03T14:13:42-0700",
+ "client_host": "desktop1-manufacturer",
+ "environment": {
+  "python": "3.12.3",
+  "cryptography": "51.0.0",
+  "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "cpu": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
+  "machine": "x86_64"
+ },
+ "log_stats": {
+  "size": 3005,
+  "checkpoints": 1604,
+  "refusals": 0,
+  "batch_ms": 50,
+  "witness_round_ms_median": 4.087,
+  "witness_round_ms_p95": 5.503
+ },
+ "runs": [
+  {
+   "n": 500,
+   "ok": 500,
+   "errors": 0,
+   "error_kinds": [],
+   "wall_s": 31.956,
+   "throughput_ops_s": 15.65,
+   "sign_ms": {
+    "mean": 1.66,
+    "p50": 1.45,
+    "p95": 3.45,
+    "p99": 4.74
+   },
+   "admit_ms": {
+    "mean": 6.4,
+    "p50": 6.51,
+    "p95": 8.88,
+    "p99": 10.25
+   },
+   "commit_ms": {
+    "mean": 63.9,
+    "p50": 64.09,
+    "p95": 67.3,
+    "p99": 69.3
+   },
+   "run": 0,
+   "workload": "seq_job",
+   "c": 1
+  },
+  {
+   "n": 500,
+   "ok": 500,
+   "errors": 0,
+   "error_kinds": [],
+   "wall_s": 31.963,
+   "throughput_ops_s": 15.64,
+   "sign_ms": {
+    "mean": 1.68,
+    "p50": 1.52,
+    "p95": 3.8,
+    "p99": 5.12
+   },
+   "admit_ms": {
+    "mean": 6.43,
+    "p50": 6.49,
+    "p95": 9.39,
+    "p99": 10.97
+   },
+   "commit_ms": {
+    "mean": 63.91,
+    "p50": 63.98,
+    "p95": 67.47,
+    "p99": 69.56
+   },
+   "run": 1,
+   "workload": "seq_job",
+   "c": 1
+  },
+  {
+   "n": 500,
+   "ok": 500,
+   "errors": 0,
+   "error_kinds": [],
+   "wall_s": 31.972,
+   "throughput_ops_s": 15.64,
+   "sign_ms": {
+    "mean": 1.67,
+    "p50": 1.48,
+    "p95": 3.59,
+    "p99": 4.71
+   },
+   "admit_ms": {
+    "mean": 6.39,
+    "p50": 6.61,
+    "p95": 8.98,
+    "p99": 10.28
+   },
+   "commit_ms": {
+    "mean": 63.93,
+    "p50": 64.21,
+    "p95": 67.62,
+    "p99": 68.59
+   },
+   "run": 2,
+   "workload": "seq_job",
+   "c": 1
+  }
+ ]
+}

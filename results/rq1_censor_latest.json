@@ -1,0 +1,121 @@
+{
+ "generated": "2026-12-04T14:37:38-0700",
+ "source_dir": "results/censor_20261204",
+ "phases": [
+  {
+   "phase": "A-all-patched-leader-D4",
+   "run": "A",
+   "hook_on": [
+    "D2",
+    "D3",
+    "D4"
+   ],
+   "leader": "D4",
+   "leader_hooked": true,
+   "marked": {
+    "submitted": 50,
+    "acked_success": 50,
+    "ordered": 0
+   },
+   "unmarked": {
+    "submitted": 150,
+    "acked_success": 150,
+    "ordered": 150
+   },
+   "ack_ms_median": {
+    "marked": 1.4,
+    "unmarked": 1.4
+   },
+   "ordered_ms_median": 278.4,
+   "blocks_seen": 66,
+   "started": "2026-12-04T14:31:11-07:00",
+   "wait_s": 15
+  },
+  {
+   "phase": "B1-honest-leader-D4",
+   "run": "B",
+   "hook_on": [
+    "D2"
+   ],
+   "leader": "D4",
+   "leader_hooked": false,
+   "marked": {
+    "submitted": 25,
+    "acked_success": 25,
+    "ordered": 25
+   },
+   "unmarked": {
+    "submitted": 75,
+    "acked_success": 75,
+    "ordered": 75
+   },
+   "ack_ms_median": {
+    "marked": 1.3,
+    "unmarked": 1.3
+   },
+   "ordered_ms_median": 317.9,
+   "blocks_seen": 37,
+   "started": "2026-12-04T14:34:06-07:00",
+   "wait_s": 15
+  },
+  {
+   "phase": "B2-patched-leader-D2",
+   "run": "B",
+   "hook_on": [
+    "D2"
+   ],
+   "leader": "D2",
+   "leader_hooked": true,
+   "marked": {
+    "submitted": 25,
+    "acked_success": 25,
+    "ordered": 0
+   },
+   "unmarked": {
+    "submitted": 75,
+    "acked_success": 75,
+    "ordered": 75
+   },
+   "ack_ms_median": {
+    "marked": 1.3,
+    "unmarked": 1.2
+   },
+   "ordered_ms_median": 250.5,
+   "blocks_seen": 31,
+   "started": "2026-12-04T14:35:20-07:00",
+   "wait_s": 15
+  },
+  {
+   "phase": "B3-honest-leader-D3",
+   "run": "B",
+   "hook_on": [
+    "D2"
+   ],
+   "leader": "D3",
+   "leader_hooked": false,
+   "marked": {
+    "submitted": 25,
+    "acked_success": 25,
+    "ordered": 25
+   },
+   "unmarked": {
+    "submitted": 75,
+    "acked_success": 75,
+    "ordered": 75
+   },
+   "ack_ms_median": {
+    "marked": 1.4,
+    "unmarked": 1.4
+   },
+   "ordered_ms_median": 322.9,
+   "blocks_seen": 40,
+   "started": "2026-12-04T14:36:19-07:00",
+   "wait_s": 15
+  }
+ ],
+ "censored_iff_hooked_leader": true,
+ "every_marked_tx_acknowledged_success": true,
+ "every_unmarked_tx_ordered": true,
+ "setup": "Channel censorchan on three pqcm-orderer containers (D2, D3, D4; Fabric v3.1.4 orderer with the env-gated hook in poc/fabric/), BatchTimeout 50 ms; client on D2 as Org2 User1 broadcasting to D2's orderer; every 4th transaction carries the marker. Torn down after the run.",
+ "notes": "A BroadcastResponse is a status and an info string with no signature, so the SUCCESS a censored submitter receives is not evidence a third party can verify."
+}

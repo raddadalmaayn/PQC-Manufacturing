@@ -1,0 +1,90 @@
+[
+ {
+  "time": 1796418630.753994,
+  "client": "laptop:46780",
+  "server": "D1:18701",
+  "offered": [
+   "x25519",
+   "secp256r1",
+   "x448",
+   "secp521r1",
+   "secp384r1",
+   "ffdhe2048",
+   "ffdhe3072",
+   "ffdhe4096",
+   "ffdhe6144",
+   "ffdhe8192"
+  ],
+  "key_shares": [
+   "x25519 (32 B)"
+  ],
+  "versions": [
+   "0x0304",
+   "0x0303"
+  ],
+  "hello_retry_request": false,
+  "cipher_suite": "TLS_AES_256_GCM_SHA384",
+  "selected_group": "x25519",
+  "version": "0x0304",
+  "selected_is_pq_hybrid_or_pq": false,
+  "server_share_bytes": 32
+ },
+ {
+  "time": 1796418637.981762,
+  "client": "D1:40798",
+  "server": "D2:18700",
+  "offered": [
+   "x25519",
+   "secp256r1",
+   "x448",
+   "secp521r1",
+   "secp384r1",
+   "ffdhe2048",
+   "ffdhe3072",
+   "ffdhe4096",
+   "ffdhe6144",
+   "ffdhe8192"
+  ],
+  "key_shares": [
+   "x25519 (32 B)"
+  ],
+  "versions": [
+   "0x0304"
+  ],
+  "hello_retry_request": false,
+  "cipher_suite": "TLS_AES_256_GCM_SHA384",
+  "selected_group": "x25519",
+  "version": "0x0304",
+  "selected_is_pq_hybrid_or_pq": false,
+  "server_share_bytes": 32
+ },
+ {
+  "time": 1796418638.041935,
+  "client": "D2:45260",
+  "server": "D1:18701",
+  "offered": [
+   "x25519",
+   "secp256r1",
+   "x448",
+   "secp521r1",
+   "secp384r1",
+   "ffdhe2048",
+   "ffdhe3072",
+   "ffdhe4096",
+   "ffdhe6144",
+   "ffdhe8192"
+  ],
+  "key_shares": [
+   "x25519 (32 B)"
+  ],
+  "versions": [
+   "0x0304"
+  ],
+  "hello_retry_request": false,
+  "cipher_suite": "TLS_AES_256_GCM_SHA384",
+  "selected_group": "x25519",
+  "version": "0x0304",
+  "selected_is_pq_hybrid_or_pq": false,
+  "server_share_bytes": 32
+ }
+]

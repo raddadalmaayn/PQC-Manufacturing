@@ -1,0 +1,157 @@
+{
+ "configs": [
+  {
+   "file": "b50_concurrent.json",
+   "tag": "B50",
+   "workload": "concurrent",
+   "c": 20,
+   "batch_ms": 50,
+   "runs": 3,
+   "n_per_run": 2000,
+   "ok": 6000,
+   "errors": 0,
+   "commit_p50": [
+    107.89,
+    108.27,
+    108.2
+   ],
+   "commit_p95": [
+    153.55,
+    161.74,
+    160.71
+   ],
+   "commit_mean": [
+    106.39,
+    108.2,
+    108.57
+   ],
+   "admit_p50": [
+    32.68,
+    32.67,
+    33.78
+   ],
+   "sign_p50": [
+    7.34,
+    7.46,
+    7.91
+   ],
+   "throughput": [
+    186.76,
+    183.7,
+    183.56
+   ],
+   "witness_round_ms_median": 4.165,
+   "witness_round_ms_p95": 5.797,
+   "log_size": 15507,
+   "checkpoints": 2894,
+   "refusals": 0,
+   "generated": "2026-12-03T14:15:11-0700",
+   "client_host": "desktop1-manufacturer",
+   "cpu": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz"
+  },
+  {
+   "file": "b50_seq_job.json",
+   "tag": "B50",
+   "workload": "seq_job",
+   "c": 1,
+   "batch_ms": 50,
+   "runs": 3,
+   "n_per_run": 500,
+   "ok": 1500,
+   "errors": 0,
+   "commit_p50": [
+    64.09,
+    63.98,
+    64.21
+   ],
+   "commit_p95": [
+    67.3,
+    67.47,
+    67.62
+   ],
+   "commit_mean": [
+    63.9,
+    63.91,
+    63.93
+   ],
+   "admit_p50": [
+    6.51,
+    6.49,
+    6.61
+   ],
+   "sign_p50": [
+    1.45,
+    1.52,
+    1.48
+   ],
+   "throughput": [
+    15.65,
+    15.64,
+    15.64
+   ],
+   "witness_round_ms_median": 4.087,
+   "witness_round_ms_p95": 5.503,
+   "log_size": 3005,
+   "checkpoints": 1604,
+   "refusals": 0,
+   "generated": "2026-12-03T14:13:42-0700",
+   "client_host": "desktop1-manufacturer",
+   "cpu": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz"
+  },
+  {
+   "file": "b50_seq_rating.json",
+   "tag": "B50",
+   "workload": "seq_rating",
+   "c": 1,
+   "batch_ms": 50,
+   "runs": 1,
+   "n_per_run": 500,
+   "ok": 500,
+   "errors": 0,
+   "commit_p50": [
+    64.44
+   ],
+   "commit_p95": [
+    67.84
+   ],
+   "commit_mean": [
+    64.27
+   ],
+   "admit_p50": [
+    6.86
+   ],
+   "sign_p50": [
+    1.44
+   ],
+   "throughput": [
+    15.55
+   ],
+   "witness_round_ms_median": 4.088,
+   "witness_round_ms_p95": 5.51,
+   "log_size": 3507,
+   "checkpoints": 2106,
+   "refusals": 0,
+   "generated": "2026-12-03T14:14:15-0700",
+   "client_host": "desktop1-manufacturer",
+   "cpu": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz"
+  }
+ ],
+ "fabric_reference": {
+  "seq_job": {
+   "op": "bridge write (atomic provenance + reputation)",
+   "p50": "402.7\u2013413.3",
+   "tps": "2.24\u20132.30"
+  },
+  "seq_rating": {
+   "op": "reputation write",
+   "p50": "411.2\u2013423.0",
+   "tps": "2.25\u20132.28"
+  },
+  "provenance": {
+   "op": "provenance write",
+   "p50": "401.6\u2013421.9",
+   "tps": "2.28\u20132.34"
+  }
+ },
+ "fabric_source": "Electronics 2026, 15(21), 5086, write-latency table, run ranges (four-org LAN testbed)"
+}

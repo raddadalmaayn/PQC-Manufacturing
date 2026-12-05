@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "PQC-Manufacturing: code and data for Comparing Signed Databases, Transparency Logs and Blockchain for Post-Quantum Manufacturing Provenance"
+type: software
+license: MIT
+repository-code: "https://github.com/raddadalmaayn/PQC-Manufacturing"
+version: "1.0.0"
+date-released: "2026-12-04"
+authors:
+  - family-names: Almaayn
+    given-names: Raddad
+keywords: [post-quantum cryptography, blockchain, Hyperledger Fabric, transparency logs, provenance, additive manufacturing]

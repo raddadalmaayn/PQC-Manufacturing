@@ -1,0 +1,508 @@
+{
+ "generated": "2026-12-03T16:48:48-0700",
+ "environment": {
+  "python": "3.12.3",
+  "cryptography": "51.0.0",
+  "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700H",
+  "machine": "x86_64"
+ },
+ "functional_equivalence": {
+  "probes": 26,
+  "identical": true,
+  "vectors": {
+   "signed-db": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ledger-db": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "log": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  }
+ },
+ "operator_attacks": {
+  "arms": [
+   "signed-db",
+   "ledger-db kept",
+   "ledger-db new",
+   "log kept",
+   "log new"
+  ],
+  "rows": [
+   {
+    "id": "O0",
+    "attack": "honest operator (control)",
+    "observed": [
+     "ACCEPTED",
+     "ACCEPTED",
+     "ACCEPTED",
+     "ACCEPTED",
+     "ACCEPTED"
+    ],
+    "expected": [
+     "ACCEPTED",
+     "ACCEPTED",
+     "ACCEPTED",
+     "ACCEPTED",
+     "ACCEPTED"
+    ],
+    "pass": true,
+    "details": [
+     "all rows signed and valid",
+     "rows match digest and earlier digest",
+     "rows match digest (no earlier digest)",
+     "replay matches checkpoint",
+     "replay matches checkpoint"
+    ],
+    "quality_believed": [
+     0.6439,
+     0.6439,
+     0.6439,
+     0.6439,
+     0.6439
+    ]
+   },
+   {
+    "id": "O1",
+    "attack": "edit a stored negative rating (signature left as is)",
+    "observed": [
+     "DETECTED",
+     "DETECTED",
+     "DETECTED",
+     "DETECTED",
+     "DETECTED"
+    ],
+    "expected": [
+     "DETECTED",
+     "DETECTED",
+     "DETECTED",
+     "DETECTED",
+     "DETECTED"
+    ],
+    "pass": true,
+    "details": [
+     "row 14: statement signature invalid",
+     "history changed since an earlier digest",
+     "row 14: statement signature invalid",
+     "only 0/2 witness cosignatures (fresh within 50); witnesses: NOT append-only: 20->20 consistency proof fails",
+     "only 0/2 witness cosignatures (fresh within 50); witnesses: NOT append-only: 20->20 consistency proof fails"
+    ],
+    "quality_believed": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "id": "O2",
+    "attack": "delete a negative rating read earlier; re-sign",
+    "observed": [
+     "UNDETECTED",
+     "DETECTED",
+     "UNDETECTED",
+     "DETECTED",
+     "DETECTED"
+    ],
+    "expected": [
+     "UNDETECTED",
+     "DETECTED",
+     "UNDETECTED",
+     "DETECTED",
+     "DETECTED"
+    ],
+    "pass": true,
+    "details": [
+     "all rows signed and valid",
+     "history changed since an earlier digest",
+     "rows match digest (no earlier digest)",
+     "only 0/2 witness cosignatures (fresh within 50); witnesses: log shrank",
+     "only 0/2 witness cosignatures (fresh within 50); witnesses: log shrank"
+    ],
+    "quality_believed": [
+     0.6809,
+     null,
+     0.6809,
+     null,
+     null
+    ]
+   },
+   {
+    "id": "O3",
+    "attack": "roll back to an earlier state (drops 2 negative ratings)",
+    "observed": [
+     "UNDETECTED",
+     "DETECTED",
+     "UNDETECTED",
+     "DETECTED",
+     "DETECTED"
+    ],
+    "expected": [
+     "UNDETECTED",
+     "DETECTED",
+     "UNDETECTED",
+     "DETECTED",
+     "DETECTED"
+    ],
+    "pass": true,
+    "details": [
+     "all rows signed and valid",
+     "rollback: 15 rows, an earlier digest covered 18",
+     "rows match digest (no earlier digest)",
+     "only 0/2 witness cosignatures (fresh within 50)",
+     "only 0/2 witness cosignatures (fresh within 50)"
+    ],
+    "quality_believed": [
+     0.6714,
+     null,
+     0.6714,
+     null,
+     null
+    ]
+   },
+   {
+    "id": "O4",
+    "attack": "split view: a second reader gets a fork without the newest negative",
+    "observed": [
+     "UNDETECTED",
+     "UNDETECTED",
+     "UNDETECTED",
+     "PROVEN",
+     "PROVEN"
+    ],
+    "expected": [
+     "UNDETECTED",
+     "UNDETECTED",
+     "UNDETECTED",
+     "PROVEN",
+     "PROVEN"
+    ],
+    "pass": true,
+    "details": [
+     "all rows signed and valid",
+     "rows match digest and earlier digest (provable only if readers exchanged digests)",
+     "rows match digest (no earlier digest) (provable only if readers exchanged digests)",
+     "only 0/2 witness cosignatures (fresh within 50)",
+     "only 0/2 witness cosignatures (fresh within 50)"
+    ],
+    "quality_believed": [
+     0.7055,
+     0.7055,
+     0.7055,
+     null,
+     null
+    ]
+   },
+   {
+    "id": "O5",
+    "attack": "hide a negative rating when serving; honest digest/checkpoint kept",
+    "observed": [
+     "UNDETECTED",
+     "DETECTED",
+     "DETECTED",
+     "DETECTED",
+     "DETECTED"
+    ],
+    "expected": [
+     "UNDETECTED",
+     "DETECTED",
+     "DETECTED",
+     "DETECTED",
+     "DETECTED"
+    ],
+    "pass": true,
+    "details": [
+     "all rows signed and valid",
+     "served rows do not match the signed digest",
+     "served rows do not match the signed digest",
+     "entries do not reproduce the checkpoint root",
+     "entries do not reproduce the checkpoint root"
+    ],
+    "quality_believed": [
+     0.6851,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  ],
+  "honest_quality": 0.6439
+ },
+ "censorship": {
+  "arms": [
+   "signed-db",
+   "ledger-db",
+   "log",
+   "log+receipts",
+   "multi-log"
+  ],
+  "rows": [
+   {
+    "id": "K0",
+    "case": "honest inclusion before the deadline (control)",
+    "observed": [
+     "n/a",
+     "n/a",
+     "n/a",
+     "CLEARED",
+     "COUNTED"
+    ],
+    "expected": [
+     "n/a",
+     "n/a",
+     "n/a",
+     "CLEARED",
+     "COUNTED"
+    ],
+    "pass": true,
+    "receipt_detail": "entry was included",
+    "multilog_detail": "counted via the customer log; operator log is missing it: True"
+   },
+   {
+    "id": "K1",
+    "case": "operator refuses the negative rating outright",
+    "observed": [
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "COUNTED"
+    ],
+    "expected": [
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "COUNTED"
+    ],
+    "pass": true,
+    "receipt_detail": "no receipt issued; the customer holds nothing signed",
+    "multilog_detail": "counted via the customer log; operator log is missing it: True"
+   },
+   {
+    "id": "K2",
+    "case": "operator issues a receipt, then drops the rating",
+    "observed": [
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "PROVEN",
+     "COUNTED"
+    ],
+    "expected": [
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "PROVEN",
+     "COUNTED"
+    ],
+    "pass": true,
+    "receipt_detail": "promised entry missing after the deadline",
+    "multilog_detail": "counted via the customer log; operator log is missing it: True"
+   },
+   {
+    "id": "K3",
+    "case": "operator includes the rating after the deadline",
+    "observed": [
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "PROVEN",
+     "COUNTED"
+    ],
+    "expected": [
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "PROVEN",
+     "COUNTED"
+    ],
+    "pass": true,
+    "receipt_detail": "promised entry missing after the deadline (t=280); after late inclusion at t=330 a proof no longer verifies there",
+    "multilog_detail": "counted via the customer log; operator log is missing it: True"
+   }
+  ],
+  "quality_with_R6": 0.6439,
+  "quality_R6_censored": 0.6851,
+  "multilog_quality": 0.643931
+ },
+ "censorship_impact": {
+  "n": 400,
+  "seed": 20261203,
+  "distribution": "Beta(7,3), SYNTHETIC",
+  "honest_score": 0.6825,
+  "honest_passes_gate": false,
+  "illustrative_gate": 0.75,
+  "drop": [
+   {
+    "drop_below": 0.4,
+    "dropped_share": 0.04,
+    "score": 0.6962,
+    "inflation": 0.0137,
+    "passes_gate": false
+   },
+   {
+    "drop_below": 0.5,
+    "dropped_share": 0.115,
+    "score": 0.7165,
+    "inflation": 0.034,
+    "passes_gate": false
+   },
+   {
+    "drop_below": 0.6,
+    "dropped_share": 0.2675,
+    "score": 0.7489,
+    "inflation": 0.0664,
+    "passes_gate": false
+   },
+   {
+    "drop_below": 0.7,
+    "dropped_share": 0.505,
+    "score": 0.794,
+    "inflation": 0.1115,
+    "passes_gate": true
+   }
+  ],
+  "delay": [
+   {
+    "delay_ratings": 25,
+    "max_inflation": 0.0116,
+    "mean_inflation": 0.0034,
+    "after_first_ratings": 100
+   },
+   {
+    "delay_ratings": 100,
+    "max_inflation": 0.0331,
+    "mean_inflation": 0.0128,
+    "after_first_ratings": 100
+   }
+  ]
+ },
+ "impact_matches_code": {
+  "match": true,
+  "formula": 0.735203,
+  "log_replay": 0.735203
+ },
+ "history_costs": [
+  {
+   "entries": 1000,
+   "ledger_extend_bytes_min": 16000,
+   "ledger_extend_ms": 0.7987,
+   "log_extend_bytes": 288,
+   "log_extend_ms": 0.0185,
+   "ledger_prove_one_bytes_min": 21376,
+   "ledger_prove_one_ms": 0.9845,
+   "log_prove_one_bytes": 320,
+   "log_prove_one_ms": 0.0147
+  },
+  {
+   "entries": 10000,
+   "ledger_extend_bytes_min": 160000,
+   "ledger_extend_ms": 7.8438,
+   "log_extend_bytes": 384,
+   "log_extend_ms": 0.0212,
+   "ledger_prove_one_bytes_min": 213376,
+   "ledger_prove_one_ms": 9.8329,
+   "log_prove_one_bytes": 448,
+   "log_prove_one_ms": 0.0177
+  },
+  {
+   "entries": 100000,
+   "ledger_extend_bytes_min": 1600000,
+   "ledger_extend_ms": 71.1134,
+   "log_extend_bytes": 448,
+   "log_extend_ms": 0.0226,
+   "ledger_prove_one_bytes_min": 2133376,
+   "ledger_prove_one_ms": 92.6396,
+   "log_prove_one_bytes": 544,
+   "log_prove_one_ms": 0.0232
+  }
+ ],
+ "pending": [
+  "Fabric Raft arm with a patched (censoring) leader",
+  "Fabric + PQ anchoring",
+  "Fabric BFT channel (stretch)",
+  "gRPC TLS packet capture (Option B)",
+  "networked log and witnesses on the four-org LAN testbed"
+ ],
+ "notes": "Ratings and the impact stream are SYNTHETIC. Jobs are real Ender-3 bundles re-attested under fresh PQ keys. Time is logical. Laptop, single process, no network."
+}
