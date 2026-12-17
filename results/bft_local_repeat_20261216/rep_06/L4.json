@@ -1,0 +1,448 @@
+{
+ "blocks_seen": 19,
+ "broadcast_to": "127.0.0.1:7061",
+ "channel": "bftchan",
+ "client_msp": "PQCMTestClientMSP",
+ "deliver_from": "127.0.0.1:7062",
+ "every": 4,
+ "gap_ms": 100,
+ "marker": "PQCM-CENSOR-ME",
+ "n": 40,
+ "note": "A BroadcastResponse carries only a status and an info string; it has no signature field.",
+ "phase": "L4-follower-only",
+ "started": "2026-12-16T21:50:26-07:00",
+ "summary": {
+  "marked": {
+   "ack_SUCCESS": 10,
+   "submitted": 10
+  },
+  "unmarked": {
+   "ack_SUCCESS": 30,
+   "ordered": 30,
+   "submitted": 30
+  }
+ },
+ "transactions": [
+  {
+   "index": 0,
+   "txid": "14f61fbd3a7bd455c9b570af58b646637275313f72b055f27bf64c87d87e76a2",
+   "marked": true,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.9,
+   "ordered": false
+  },
+  {
+   "index": 1,
+   "txid": "db0a3b23c8f362a7fecb35708a8d78dd46be8d4639606801406903827087a457",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.958,
+   "ordered": true,
+   "block": 62,
+   "ordered_ms": 5188.019
+  },
+  {
+   "index": 2,
+   "txid": "ceb91ce7da2f086c4358ecae2111c16fe83dc7366d50f40dff06028aa34a330e",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.731,
+   "ordered": true,
+   "block": 62,
+   "ordered_ms": 5086.416
+  },
+  {
+   "index": 3,
+   "txid": "04bf9ae49d3242f612a0b362535e80352d1df9c10f01228ffb6d575c5f7e753b",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.957,
+   "ordered": true,
+   "block": 63,
+   "ordered_ms": 5202.338
+  },
+  {
+   "index": 4,
+   "txid": "ff5039885fbbba7a1e6617d6014fca055a6d5947ff579fb31010f7b04d22d0e5",
+   "marked": true,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.836,
+   "ordered": false
+  },
+  {
+   "index": 5,
+   "txid": "8ded2d25ee84997e36cb8083ecd6e9fc94b709ccfbaf5e5ef45f88785fca7ce8",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.791,
+   "ordered": true,
+   "block": 64,
+   "ordered_ms": 5211.883
+  },
+  {
+   "index": 6,
+   "txid": "ab4339a90be03b5aa1322814c8ba209c218c7536213fdff3c0448d309bf730c3",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.893,
+   "ordered": true,
+   "block": 64,
+   "ordered_ms": 5110.363
+  },
+  {
+   "index": 7,
+   "txid": "3a3de00f669a21db263b183eebb299c90c03c3a264c916e6d5611e9d432d6bfc",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.853,
+   "ordered": true,
+   "block": 65,
+   "ordered_ms": 5221.183
+  },
+  {
+   "index": 8,
+   "txid": "e7da14f5ef15c23efe414844e48eb1e0eb5c53d6bddceea016045dad99a5dbde",
+   "marked": true,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.781,
+   "ordered": false
+  },
+  {
+   "index": 9,
+   "txid": "55cf4be78ae18e2bf928cd3164100665a9411f4f6b6cd8b8cf1b3a6f063814d0",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.701,
+   "ordered": true,
+   "block": 65,
+   "ordered_ms": 5018.594
+  },
+  {
+   "index": 10,
+   "txid": "5060b8860f8e0d164be3383894ff7dc7b57fa53bf087a5514c46114764e791bf",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.445,
+   "ordered": true,
+   "block": 66,
+   "ordered_ms": 5134.656
+  },
+  {
+   "index": 11,
+   "txid": "63781023744f8e6be208856dca67296a05a47439d1dcf6ef3b417785f088808f",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.47,
+   "ordered": true,
+   "block": 66,
+   "ordered_ms": 5033.616
+  },
+  {
+   "index": 12,
+   "txid": "61a952a58b550dc3317bae8e8a0cffc547a7a1242c458247c7d1c16341e460e0",
+   "marked": true,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.53,
+   "ordered": false
+  },
+  {
+   "index": 13,
+   "txid": "75c18167773ad647f2c799313d7fae9bcaf9df0f88d293d677be40aa1475a96d",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.681,
+   "ordered": true,
+   "block": 67,
+   "ordered_ms": 5046.36
+  },
+  {
+   "index": 14,
+   "txid": "e0fdcee95be7b54651018d6ce67aa890512a5c594aefcaa12c3365d8747e35fe",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.422,
+   "ordered": true,
+   "block": 68,
+   "ordered_ms": 5162.913
+  },
+  {
+   "index": 15,
+   "txid": "df33929dc121b734dbb1c2b141c91e8eb0d6787bd7a792072bd8a8ffac742cb7",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.59,
+   "ordered": true,
+   "block": 68,
+   "ordered_ms": 5062.141
+  },
+  {
+   "index": 16,
+   "txid": "b02cfb1cbf5bc7cd4ff60ebf09d1e4dc93ab606dbb39c1af424d15a96e01bc1f",
+   "marked": true,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.741,
+   "ordered": false
+  },
+  {
+   "index": 17,
+   "txid": "5184d1356417d466ddbe5bb82c19212e2cafa9024e10591df512c501ecf5e19b",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.633,
+   "ordered": true,
+   "block": 69,
+   "ordered_ms": 5078.077
+  },
+  {
+   "index": 18,
+   "txid": "451e05fdb238a9b435dc6afbd538d7cf337b24d0d02286b85189d43f351d2b22",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.594,
+   "ordered": true,
+   "block": 70,
+   "ordered_ms": 5208.193
+  },
+  {
+   "index": 19,
+   "txid": "8bd159687786065bdc93544aca88aa9eea1b62da1e4f7446a1bda07b952dee45",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.639,
+   "ordered": true,
+   "block": 70,
+   "ordered_ms": 5106.891
+  },
+  {
+   "index": 20,
+   "txid": "1d24f9ef6f6b39b5d2d73f4b14472ec69d563b0605d7a0ef7b6edd16e5c72908",
+   "marked": true,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.696,
+   "ordered": false
+  },
+  {
+   "index": 21,
+   "txid": "4d6b357de655f35824ae866ab4276ee92473239652bc23e1e5413c4bf96033c1",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.826,
+   "ordered": true,
+   "block": 71,
+   "ordered_ms": 5120.16
+  },
+  {
+   "index": 22,
+   "txid": "a5227e90bc25009041361727a9b0483bf7fdeaf6c8e3bafcf0197de5afb8e087",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.808,
+   "ordered": true,
+   "block": 72,
+   "ordered_ms": 5234.908
+  },
+  {
+   "index": 23,
+   "txid": "e70b45fa36a3ebe09199c90689e5f0b90c67d4ab04d45962be3459715c81ff09",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 1.143,
+   "ordered": true,
+   "block": 72,
+   "ordered_ms": 5133.43
+  },
+  {
+   "index": 24,
+   "txid": "55d037f2260087ed4c71dc11a9567098daa4ea75b4acfa5d2e258bf7e6f02c14",
+   "marked": true,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.61,
+   "ordered": false
+  },
+  {
+   "index": 25,
+   "txid": "d970a711e75e61062ddb2e39f1ebc03de999e8c965a53ff0104fbd0e6be8eeb8",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.715,
+   "ordered": true,
+   "block": 73,
+   "ordered_ms": 5153.423
+  },
+  {
+   "index": 26,
+   "txid": "9b43f58e8802dbfed633b74061580e5ee3c132003f16ea03014dc364a15f855d",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.887,
+   "ordered": true,
+   "block": 73,
+   "ordered_ms": 5052.273
+  },
+  {
+   "index": 27,
+   "txid": "09bea4c30d13e3839922e1c67ab67ec974ad9233917d167f36c606bdfdb7acf4",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.744,
+   "ordered": true,
+   "block": 74,
+   "ordered_ms": 5169.879
+  },
+  {
+   "index": 28,
+   "txid": "8420af1a711323b8382c8ac7e677468b9ea31a7e0db07347486aa4608eb98901",
+   "marked": true,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.553,
+   "ordered": false
+  },
+  {
+   "index": 29,
+   "txid": "eb7beca8fb5ce51aaf37d09a2541278fe4a3c5facb279bdca1e3c5e0e6cc99fe",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.733,
+   "ordered": true,
+   "block": 75,
+   "ordered_ms": 5186.454
+  },
+  {
+   "index": 30,
+   "txid": "c0106efac5f63ea79137f0b802e049896f114a9853785c97bca0e38c036313da",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.566,
+   "ordered": true,
+   "block": 75,
+   "ordered_ms": 5085.203
+  },
+  {
+   "index": 31,
+   "txid": "2b06abbab0670b4144b01e8772a5d476f31e020377dbc1f192138ecd89a68dd8",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.826,
+   "ordered": true,
+   "block": 76,
+   "ordered_ms": 5200.663
+  },
+  {
+   "index": 32,
+   "txid": "b32f2ef80a121edf27c35f8dbe87bf2d849f65bbf2c377bfcd9293bc9864af80",
+   "marked": true,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.939,
+   "ordered": false
+  },
+  {
+   "index": 33,
+   "txid": "eb334321093ccf4eb32226efdeb49876361a4553abf8a86c9ada933bbc59bd20",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.788,
+   "ordered": true,
+   "block": 77,
+   "ordered_ms": 5222.293
+  },
+  {
+   "index": 34,
+   "txid": "89afc6073143337d39b20aa20f308c33da7d98347fc04f65d49bdd5fafe93f2f",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.602,
+   "ordered": true,
+   "block": 77,
+   "ordered_ms": 5121.025
+  },
+  {
+   "index": 35,
+   "txid": "fde77474fef8d4583791a746a6f06ec950230d296ed783821ec3d6d0663c6f5f",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.77,
+   "ordered": true,
+   "block": 78,
+   "ordered_ms": 5238.824
+  },
+  {
+   "index": 36,
+   "txid": "2b72897412ff4f0392edbbf2170201be9550e7b0e6b42e16826e01c785566fdf",
+   "marked": true,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.874,
+   "ordered": false
+  },
+  {
+   "index": 37,
+   "txid": "7e8d7833920d66f5359efbd1259a01cb6878976279173cbd2d7053440cdd455a",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 1.063,
+   "ordered": true,
+   "block": 78,
+   "ordered_ms": 5035.528
+  },
+  {
+   "index": 38,
+   "txid": "043e10bc4a63949aa23b3d96de56458d5f900d83254be8ec4531c31ae0775721",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.881,
+   "ordered": true,
+   "block": 79,
+   "ordered_ms": 5151.805
+  },
+  {
+   "index": 39,
+   "txid": "b98aa6335e8159147776b80199fcdf564c6e88f046452c31763408ba050560f7",
+   "marked": false,
+   "broadcast_status": "SUCCESS",
+   "broadcast_info": "SUCCESS",
+   "ack_ms": 0.746,
+   "ordered": true,
+   "block": 79,
+   "ordered_ms": 5049.814
+  }
+ ],
+ "wait_s": 40
+}

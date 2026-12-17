@@ -1,0 +1,102 @@
+{
+ "generated": "2026-12-16T22:43:56-0700",
+ "runs": 30,
+ "checks_per_run": "20/20 checks as expected",
+ "every_run_all_checks_as_expected": true,
+ "outcomes_identical_across_runs": true,
+ "platform_profiles": [
+  "performance"
+ ],
+ "environment": {
+  "python": "3.12.3",
+  "cryptography": "51.0.0",
+  "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700H",
+  "machine": "x86_64"
+ },
+ "history_cost_timing": [
+  {
+   "entries": 1000,
+   "ledger_extend_ms": {
+    "median": 0.2946,
+    "min": 0.2712,
+    "max": 0.3228,
+    "cv_percent": 5.0
+   },
+   "log_extend_ms": {
+    "median": 0.0069,
+    "min": 0.0064,
+    "max": 0.0074,
+    "cv_percent": 4.1
+   },
+   "ledger_prove_one_ms": {
+    "median": 0.383,
+    "min": 0.3603,
+    "max": 0.4138,
+    "cv_percent": 4.3
+   },
+   "log_prove_one_ms": {
+    "median": 0.0059,
+    "min": 0.0054,
+    "max": 0.0063,
+    "cv_percent": 5.4
+   }
+  },
+  {
+   "entries": 10000,
+   "ledger_extend_ms": {
+    "median": 3.0347,
+    "min": 2.8066,
+    "max": 3.3264,
+    "cv_percent": 5.1
+   },
+   "log_extend_ms": {
+    "median": 0.0086,
+    "min": 0.0078,
+    "max": 0.0091,
+    "cv_percent": 4.4
+   },
+   "ledger_prove_one_ms": {
+    "median": 4.0302,
+    "min": 3.7266,
+    "max": 4.4217,
+    "cv_percent": 4.8
+   },
+   "log_prove_one_ms": {
+    "median": 0.0083,
+    "min": 0.0076,
+    "max": 0.0088,
+    "cv_percent": 4.1
+   }
+  },
+  {
+   "entries": 100000,
+   "ledger_extend_ms": {
+    "median": 30.3959,
+    "min": 28.0251,
+    "max": 33.0378,
+    "cv_percent": 4.5
+   },
+   "log_extend_ms": {
+    "median": 0.01,
+    "min": 0.0091,
+    "max": 0.0213,
+    "cv_percent": 20.6
+   },
+   "ledger_prove_one_ms": {
+    "median": 39.1429,
+    "min": 35.9971,
+    "max": 42.1371,
+    "cv_percent": 4.7
+   },
+   "log_prove_one_ms": {
+    "median": 0.0097,
+    "min": 0.009,
+    "max": 0.0104,
+    "cv_percent": 4.4
+   }
+  }
+ ],
+ "run_files": "rq1_repeat_20261216/run_NN.json",
+ "notes": "Fresh signing keys in every run; ratings and the impact stream are seeded. Outcomes = every attack/censorship verdict, believed quality score, impact figure and proof size."
+}

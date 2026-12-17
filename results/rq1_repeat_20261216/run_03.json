@@ -1,0 +1,931 @@
+{
+ "generated": "2026-12-16T22:43:13-0700",
+ "environment": {
+  "python": "3.12.3",
+  "cryptography": "51.0.0",
+  "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700H",
+  "machine": "x86_64"
+ },
+ "functional_equivalence": {
+  "probes": 26,
+  "identical": true,
+  "vectors": {
+   "signed-db": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "ledger-db": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "log": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  }
+ },
+ "operator_attacks": {
+  "arms": [
+   "signed-db",
+   "ledger-db kept",
+   "ledger-db new",
+   "ledger-db anchored",
+   "log kept",
+   "log new"
+  ],
+  "rows": [
+   {
+    "id": "O0",
+    "attack": "honest operator (control)",
+    "observed": [
+     "ACCEPTED",
+     "ACCEPTED",
+     "ACCEPTED",
+     "ACCEPTED",
+     "ACCEPTED",
+     "ACCEPTED"
+    ],
+    "expected": [
+     "ACCEPTED",
+     "ACCEPTED",
+     "ACCEPTED",
+     "ACCEPTED",
+     "ACCEPTED",
+     "ACCEPTED"
+    ],
+    "pass": true,
+    "details": [
+     "all rows signed and valid",
+     "rows match digest and earlier digest",
+     "rows match digest (no earlier digest)",
+     "rows match the signed digest and all 2 anchored digests",
+     "replay matches checkpoint",
+     "replay matches checkpoint"
+    ],
+    "quality_believed": [
+     0.6439,
+     0.6439,
+     0.6439,
+     0.6439,
+     0.6439,
+     0.6439
+    ]
+   },
+   {
+    "id": "O1",
+    "attack": "edit a stored negative rating (signature left as is)",
+    "observed": [
+     "DETECTED",
+     "DETECTED",
+     "DETECTED",
+     "DETECTED",
+     "DETECTED",
+     "DETECTED"
+    ],
+    "expected": [
+     "DETECTED",
+     "DETECTED",
+     "DETECTED",
+     "DETECTED",
+     "DETECTED",
+     "DETECTED"
+    ],
+    "pass": true,
+    "details": [
+     "row 14: statement signature invalid",
+     "history changed since an earlier digest",
+     "row 14: statement signature invalid",
+     "row 14: statement signature invalid",
+     "only 0/2 witness cosignatures (fresh within 50); witnesses: NOT append-only: 20->20 consistency proof fails",
+     "only 0/2 witness cosignatures (fresh within 50); witnesses: NOT append-only: 20->20 consistency proof fails"
+    ],
+    "quality_believed": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "id": "O2",
+    "attack": "delete a negative rating read earlier; re-sign",
+    "observed": [
+     "UNDETECTED",
+     "DETECTED",
+     "UNDETECTED",
+     "DETECTED",
+     "DETECTED",
+     "DETECTED"
+    ],
+    "expected": [
+     "UNDETECTED",
+     "DETECTED",
+     "UNDETECTED",
+     "DETECTED",
+     "DETECTED",
+     "DETECTED"
+    ],
+    "pass": true,
+    "details": [
+     "all rows signed and valid",
+     "history changed since an earlier digest",
+     "rows match digest (no earlier digest)",
+     "history changed before an anchored digest",
+     "only 0/2 witness cosignatures (fresh within 50); witnesses: log shrank",
+     "only 0/2 witness cosignatures (fresh within 50); witnesses: log shrank"
+    ],
+    "quality_believed": [
+     0.6809,
+     null,
+     0.6809,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "id": "O3",
+    "attack": "roll back to an earlier state (drops 2 negative ratings)",
+    "observed": [
+     "UNDETECTED",
+     "DETECTED",
+     "UNDETECTED",
+     "DETECTED",
+     "DETECTED",
+     "DETECTED"
+    ],
+    "expected": [
+     "UNDETECTED",
+     "DETECTED",
+     "UNDETECTED",
+     "DETECTED",
+     "DETECTED",
+     "DETECTED"
+    ],
+    "pass": true,
+    "details": [
+     "all rows signed and valid",
+     "rollback: 15 rows, an earlier digest covered 18",
+     "rows match digest (no earlier digest)",
+     "rollback: 15 rows, an anchored digest covers 18",
+     "only 0/2 witness cosignatures (fresh within 50)",
+     "only 0/2 witness cosignatures (fresh within 50)"
+    ],
+    "quality_believed": [
+     0.6714,
+     null,
+     0.6714,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "id": "O4",
+    "attack": "split view: a second reader gets a fork without the newest negative",
+    "observed": [
+     "UNDETECTED",
+     "UNDETECTED",
+     "UNDETECTED",
+     "PROVEN",
+     "PROVEN",
+     "PROVEN"
+    ],
+    "expected": [
+     "UNDETECTED",
+     "UNDETECTED",
+     "UNDETECTED",
+     "PROVEN",
+     "PROVEN",
+     "PROVEN"
+    ],
+    "pass": true,
+    "details": [
+     "all rows signed and valid",
+     "rows match digest and earlier digest (provable only if readers exchanged digests)",
+     "rows match digest (no earlier digest) (provable only if readers exchanged digests)",
+     "served digest conflicts with an anchored digest (fork, provable)",
+     "only 0/2 witness cosignatures (fresh within 50)",
+     "only 0/2 witness cosignatures (fresh within 50)"
+    ],
+    "quality_believed": [
+     0.7055,
+     0.7055,
+     0.7055,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "id": "O5",
+    "attack": "hide a negative rating when serving; honest digest/checkpoint kept",
+    "observed": [
+     "UNDETECTED",
+     "DETECTED",
+     "DETECTED",
+     "DETECTED",
+     "DETECTED",
+     "DETECTED"
+    ],
+    "expected": [
+     "UNDETECTED",
+     "DETECTED",
+     "DETECTED",
+     "DETECTED",
+     "DETECTED",
+     "DETECTED"
+    ],
+    "pass": true,
+    "details": [
+     "all rows signed and valid",
+     "served rows do not match the signed digest",
+     "served rows do not match the signed digest",
+     "served rows do not match the signed digest",
+     "entries do not reproduce the checkpoint root",
+     "entries do not reproduce the checkpoint root"
+    ],
+    "quality_believed": [
+     0.6851,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  ],
+  "honest_quality": 0.6439
+ },
+ "fabric_attacks": {
+  "arms": [
+   "fabric one peer",
+   "fabric two orgs",
+   "fabric anchored"
+  ],
+  "rows": [
+   {
+    "id": "O0",
+    "attack": "honest operator (control)",
+    "observed": [
+     "ACCEPTED",
+     "ACCEPTED",
+     "ACCEPTED"
+    ],
+    "expected": [
+     "ACCEPTED",
+     "ACCEPTED",
+     "ACCEPTED"
+    ],
+    "pass": true,
+    "details": [
+     "20 blocks verify",
+     "matches another organization's peer",
+     "matches every anchor"
+    ],
+    "quality_believed": [
+     0.6439,
+     0.6439,
+     0.6439
+    ]
+   },
+   {
+    "id": "O1",
+    "attack": "edit a stored negative rating (signature left as is)",
+    "observed": [
+     "DETECTED",
+     "DETECTED",
+     "DETECTED"
+    ],
+    "expected": [
+     "DETECTED",
+     "DETECTED",
+     "DETECTED"
+    ],
+    "pass": true,
+    "details": [
+     "block 14: data hash does not match the transactions",
+     "block 14: data hash does not match the transactions",
+     "block 14: data hash does not match the transactions"
+    ],
+    "quality_believed": [
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "id": "O2",
+    "attack": "delete a negative rating read earlier; re-sign",
+    "observed": [
+     "DETECTED",
+     "DETECTED",
+     "DETECTED"
+    ],
+    "expected": [
+     "DETECTED",
+     "DETECTED",
+     "DETECTED"
+    ],
+    "pass": true,
+    "details": [
+     "block 15: previous hash does not link",
+     "block 15: previous hash does not link",
+     "block 15: previous hash does not link"
+    ],
+    "quality_believed": [
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "id": "O3",
+    "attack": "roll back to an earlier state (drops 2 negative ratings)",
+    "observed": [
+     "UNDETECTED",
+     "DETECTED",
+     "DETECTED"
+    ],
+    "expected": [
+     "UNDETECTED",
+     "DETECTED",
+     "DETECTED"
+    ],
+    "pass": true,
+    "details": [
+     "15 blocks verify",
+     "served 15 blocks, another organization's peer holds 20",
+     "block 17: missing"
+    ],
+    "quality_believed": [
+     0.6714,
+     null,
+     null
+    ]
+   },
+   {
+    "id": "O4",
+    "attack": "split view: a second reader gets a fork without the newest negative",
+    "observed": [
+     "UNDETECTED",
+     "PROVEN",
+     "DETECTED"
+    ],
+    "expected": [
+     "UNDETECTED",
+     "PROVEN",
+     "DETECTED"
+    ],
+    "pass": true,
+    "details": [
+     "20 blocks verify",
+     "block 18: two orderer-signed blocks at the same height (fork, provable)",
+     "block 19: header hash differs from its anchor"
+    ],
+    "quality_believed": [
+     0.7055,
+     null,
+     null
+    ]
+   },
+   {
+    "id": "O5",
+    "attack": "hide a negative rating when serving; honest digest/checkpoint kept",
+    "observed": [
+     "DETECTED",
+     "DETECTED",
+     "DETECTED"
+    ],
+    "expected": [
+     "DETECTED",
+     "DETECTED",
+     "DETECTED"
+    ],
+    "pass": true,
+    "details": [
+     "block 18: data hash does not match the transactions",
+     "block 18: data hash does not match the transactions",
+     "block 18: data hash does not match the transactions"
+    ],
+    "quality_believed": [
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "id": "O5f",
+    "attack": "hide a negative rating by flagging its transaction invalid (peer metadata, not orderer-signed)",
+    "observed": [
+     "UNDETECTED",
+     "DETECTED",
+     "UNDETECTED"
+    ],
+    "expected": [
+     "UNDETECTED",
+     "DETECTED",
+     "UNDETECTED"
+    ],
+    "pass": true,
+    "details": [
+     "20 blocks verify",
+     "block 18: validation flags differ from another organization's peer",
+     "matches every anchor"
+    ],
+    "quality_believed": [
+     0.6851,
+     null,
+     0.6851
+    ]
+   }
+  ],
+  "setup": "Fabric-format blocks (DER header, SHA-256 header and data hashes), one transaction per block, ECDSA P-256 test orderer key; attacker = the rated supplier's peer, plus an equivocating orderer for O4; anchors = PQ-log anchors of the header hashes at heights 18 and 20"
+ },
+ "censorship": {
+  "arms": [
+   "signed-db",
+   "ledger-db",
+   "log",
+   "log+receipts",
+   "multi-log"
+  ],
+  "rows": [
+   {
+    "id": "K0",
+    "case": "honest inclusion before the deadline (control)",
+    "observed": [
+     "n/a",
+     "n/a",
+     "n/a",
+     "CLEARED",
+     "COUNTED"
+    ],
+    "expected": [
+     "n/a",
+     "n/a",
+     "n/a",
+     "CLEARED",
+     "COUNTED"
+    ],
+    "pass": true,
+    "receipt_detail": "entry was included",
+    "multilog_detail": "counted via the customer log; operator log is missing it: True"
+   },
+   {
+    "id": "K1",
+    "case": "operator refuses the negative rating outright",
+    "observed": [
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "COUNTED"
+    ],
+    "expected": [
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "COUNTED"
+    ],
+    "pass": true,
+    "receipt_detail": "no receipt issued; the customer holds nothing signed",
+    "multilog_detail": "counted via the customer log; operator log is missing it: True"
+   },
+   {
+    "id": "K2",
+    "case": "operator issues a receipt, then drops the rating",
+    "observed": [
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "PROVEN",
+     "COUNTED"
+    ],
+    "expected": [
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "PROVEN",
+     "COUNTED"
+    ],
+    "pass": true,
+    "receipt_detail": "promised entry missing after the deadline",
+    "multilog_detail": "counted via the customer log; operator log is missing it: True"
+   },
+   {
+    "id": "K3",
+    "case": "operator includes the rating after the deadline",
+    "observed": [
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "PROVEN",
+     "COUNTED"
+    ],
+    "expected": [
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "UNPROVABLE",
+     "PROVEN",
+     "COUNTED"
+    ],
+    "pass": true,
+    "receipt_detail": "promised entry missing after the deadline (t=280); after late inclusion at t=330 a proof no longer verifies there",
+    "multilog_detail": "counted via the customer log; operator log is missing it: True"
+   }
+  ],
+  "quality_with_R6": 0.6439,
+  "quality_R6_censored": 0.6851,
+  "multilog_quality": 0.643931
+ },
+ "censorship_impact": {
+  "n": 400,
+  "seed": 20261203,
+  "distribution": "Beta(7,3), SYNTHETIC",
+  "honest_score": 0.6825,
+  "honest_passes_gate": false,
+  "illustrative_gate": 0.75,
+  "drop": [
+   {
+    "drop_below": 0.4,
+    "dropped_share": 0.04,
+    "score": 0.6962,
+    "inflation": 0.0137,
+    "passes_gate": false
+   },
+   {
+    "drop_below": 0.5,
+    "dropped_share": 0.115,
+    "score": 0.7165,
+    "inflation": 0.034,
+    "passes_gate": false
+   },
+   {
+    "drop_below": 0.6,
+    "dropped_share": 0.2675,
+    "score": 0.7489,
+    "inflation": 0.0664,
+    "passes_gate": false
+   },
+   {
+    "drop_below": 0.7,
+    "dropped_share": 0.505,
+    "score": 0.794,
+    "inflation": 0.1115,
+    "passes_gate": true
+   }
+  ],
+  "delay": [
+   {
+    "delay_ratings": 25,
+    "max_inflation": 0.0116,
+    "mean_inflation": 0.0034,
+    "after_first_ratings": 100
+   },
+   {
+    "delay_ratings": 100,
+    "max_inflation": 0.0331,
+    "mean_inflation": 0.0128,
+    "after_first_ratings": 100
+   }
+  ]
+ },
+ "censorship_sensitivity": {
+  "n": 400,
+  "seed": 20261203,
+  "gate": 0.75,
+  "profiles": [
+   {
+    "profile": "baseline",
+    "distribution": "Beta(7,3), SYNTHETIC",
+    "sample_mean": 0.6834,
+    "honest_score": 0.6825,
+    "honest_passes_gate": false,
+    "min_share_to_pass_gate": 0.275,
+    "drop": [
+     {
+      "drop_below": 0.4,
+      "dropped_share": 0.04,
+      "score": 0.6962,
+      "inflation": 0.0137,
+      "passes_gate": false
+     },
+     {
+      "drop_below": 0.5,
+      "dropped_share": 0.115,
+      "score": 0.7165,
+      "inflation": 0.034,
+      "passes_gate": false
+     },
+     {
+      "drop_below": 0.6,
+      "dropped_share": 0.2675,
+      "score": 0.7489,
+      "inflation": 0.0664,
+      "passes_gate": false
+     },
+     {
+      "drop_below": 0.7,
+      "dropped_share": 0.505,
+      "score": 0.794,
+      "inflation": 0.1115,
+      "passes_gate": true
+     }
+    ],
+    "delay": [
+     {
+      "delay_ratings": 25,
+      "max_inflation": 0.0116,
+      "mean_inflation": 0.0034
+     },
+     {
+      "delay_ratings": 100,
+      "max_inflation": 0.0331,
+      "mean_inflation": 0.0128
+     }
+    ]
+   },
+   {
+    "profile": "mediocre",
+    "distribution": "Beta(5,5), SYNTHETIC",
+    "sample_mean": 0.4934,
+    "honest_score": 0.4935,
+    "honest_passes_gate": false,
+    "min_share_to_pass_gate": 0.925,
+    "drop": [
+     {
+      "drop_below": 0.4,
+      "dropped_share": 0.26,
+      "score": 0.563,
+      "inflation": 0.0696,
+      "passes_gate": false
+     },
+     {
+      "drop_below": 0.5,
+      "dropped_share": 0.51,
+      "score": 0.6188,
+      "inflation": 0.1253,
+      "passes_gate": false
+     },
+     {
+      "drop_below": 0.6,
+      "dropped_share": 0.7325,
+      "score": 0.6769,
+      "inflation": 0.1834,
+      "passes_gate": false
+     },
+     {
+      "drop_below": 0.7,
+      "dropped_share": 0.925,
+      "score": 0.7513,
+      "inflation": 0.2579,
+      "passes_gate": true
+     }
+    ],
+    "delay": [
+     {
+      "delay_ratings": 25,
+      "max_inflation": 0.0243,
+      "mean_inflation": 0.0074
+     },
+     {
+      "delay_ratings": 100,
+      "max_inflation": 0.0738,
+      "mean_inflation": 0.0273
+     }
+    ]
+   },
+   {
+    "profile": "bimodal",
+    "distribution": "0.75 Beta(8,2) + 0.25 Beta(2,8), SYNTHETIC",
+    "sample_mean": 0.658,
+    "honest_score": 0.6572,
+    "honest_passes_gate": false,
+    "min_share_to_pass_gate": 0.15,
+    "drop": [
+     {
+      "drop_below": 0.4,
+      "dropped_share": 0.2175,
+      "score": 0.7892,
+      "inflation": 0.132,
+      "passes_gate": true
+     },
+     {
+      "drop_below": 0.5,
+      "dropped_share": 0.2375,
+      "score": 0.7975,
+      "inflation": 0.1403,
+      "passes_gate": true
+     },
+     {
+      "drop_below": 0.6,
+      "dropped_share": 0.2825,
+      "score": 0.8126,
+      "inflation": 0.1553,
+      "passes_gate": true
+     },
+     {
+      "drop_below": 0.7,
+      "dropped_share": 0.415,
+      "score": 0.8474,
+      "inflation": 0.1902,
+      "passes_gate": true
+     }
+    ],
+    "delay": [
+     {
+      "delay_ratings": 25,
+      "max_inflation": 0.0404,
+      "mean_inflation": 0.0132
+     },
+     {
+      "delay_ratings": 100,
+      "max_inflation": 0.1021,
+      "mean_inflation": 0.0497
+     }
+    ]
+   },
+   {
+    "profile": "strong",
+    "distribution": "Beta(12,3), SYNTHETIC",
+    "sample_mean": 0.7935,
+    "honest_score": 0.7921,
+    "honest_passes_gate": true,
+    "min_share_to_pass_gate": 0.0,
+    "drop": [
+     {
+      "drop_below": 0.4,
+      "dropped_share": 0.0,
+      "score": 0.7921,
+      "inflation": 0.0,
+      "passes_gate": true
+     },
+     {
+      "drop_below": 0.5,
+      "dropped_share": 0.0025,
+      "score": 0.7928,
+      "inflation": 0.0008,
+      "passes_gate": true
+     },
+     {
+      "drop_below": 0.6,
+      "dropped_share": 0.055,
+      "score": 0.8059,
+      "inflation": 0.0138,
+      "passes_gate": true
+     },
+     {
+      "drop_below": 0.7,
+      "dropped_share": 0.1825,
+      "score": 0.8289,
+      "inflation": 0.0368,
+      "passes_gate": true
+     }
+    ],
+    "delay": [
+     {
+      "delay_ratings": 25,
+      "max_inflation": 0.0014,
+      "mean_inflation": 0.0001
+     },
+     {
+      "delay_ratings": 100,
+      "max_inflation": 0.0014,
+      "mean_inflation": 0.0003
+     }
+    ]
+   }
+  ]
+ },
+ "impact_matches_code": {
+  "match": true,
+  "formula": 0.735203,
+  "log_replay": 0.735203
+ },
+ "history_costs": [
+  {
+   "entries": 1000,
+   "ledger_extend_bytes_min": 16000,
+   "ledger_extend_ms": 0.2914,
+   "log_extend_bytes": 288,
+   "log_extend_ms": 0.0069,
+   "ledger_prove_one_bytes_min": 21376,
+   "ledger_prove_one_ms": 0.3802,
+   "log_prove_one_bytes": 320,
+   "log_prove_one_ms": 0.0059
+  },
+  {
+   "entries": 10000,
+   "ledger_extend_bytes_min": 160000,
+   "ledger_extend_ms": 2.9615,
+   "log_extend_bytes": 384,
+   "log_extend_ms": 0.0084,
+   "ledger_prove_one_bytes_min": 213376,
+   "ledger_prove_one_ms": 3.9429,
+   "log_prove_one_bytes": 448,
+   "log_prove_one_ms": 0.0082
+  },
+  {
+   "entries": 100000,
+   "ledger_extend_bytes_min": 1600000,
+   "ledger_extend_ms": 30.2767,
+   "log_extend_bytes": 448,
+   "log_extend_ms": 0.01,
+   "ledger_prove_one_bytes_min": 2133376,
+   "ledger_prove_one_ms": 39.0642,
+   "log_prove_one_bytes": 544,
+   "log_prove_one_ms": 0.0097
+  }
+ ],
+ "anchoring_window": {
+  "check": "delete an entry newer than the last anchored digest; new reader holds all anchored digests",
+  "expected": "UNDETECTED",
+  "observed": "UNDETECTED",
+  "detail": "rows match the signed digest and all 1 anchored digests",
+  "quality_believed": 0.685092
+ },
+ "pending": [
+  "Fabric BFT channel with a censoring leader (testbed)",
+  "tampered Fabric peer on a test channel (testbed)",
+  "gRPC TLS packet capture (Option B)",
+  "networked log and witnesses on the four-org LAN testbed"
+ ],
+ "notes": "Ratings and the impact stream are SYNTHETIC. Jobs are real Ender-3 bundles re-attested under fresh PQ keys. Time is logical. Laptop, single process, no network."
+}

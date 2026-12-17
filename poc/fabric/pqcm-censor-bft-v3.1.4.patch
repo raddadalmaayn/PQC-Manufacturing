@@ -1,0 +1,162 @@
+diff --git a/vendor/github.com/hyperledger-labs/SmartBFT/internal/bft/pqcm_censor.go b/vendor/github.com/hyperledger-labs/SmartBFT/internal/bft/pqcm_censor.go
+new file mode 100644
+index 0000000..f6fb0fc
+--- /dev/null
++++ b/vendor/github.com/hyperledger-labs/SmartBFT/internal/bft/pqcm_censor.go
+@@ -0,0 +1,20 @@
++// PQCM experiment hook, not part of SmartBFT or Hyperledger Fabric (PQC-Manufacturing, RQ1: censorship by a
++// BFT leader). Inactive unless PQCM_CENSOR_MARKER is set in the orderer's environment; the test orderers that set
++// it serve only the test channel. When the node leads, the batches it proposes skip every request containing the
++// marker and are filled with the requests behind it (Pool.NextRequests). The node also starts no forwarding or
++// complaint for a marked request it holds (Pool.onRequestTO), so as leader it does not demote itself over the
++// requests it censors, as SmartBFT's leader otherwise does when its own complain timeout expires, and as follower
++// it does not forward them. Every other node keeps the requests it received and runs request forwarding, leader
++// complaints and view changes exactly as in an unmodified network.
++package bft
++
++import (
++	"bytes"
++	"os"
++)
++
++var pqcmCensorMarker = []byte(os.Getenv("PQCM_CENSOR_MARKER"))
++
++func pqcmCensored(req []byte) bool {
++	return len(pqcmCensorMarker) > 0 && bytes.Contains(req, pqcmCensorMarker)
++}
+diff --git a/vendor/github.com/hyperledger-labs/SmartBFT/internal/bft/pqcm_censor_test.go b/vendor/github.com/hyperledger-labs/SmartBFT/internal/bft/pqcm_censor_test.go
+new file mode 100644
+index 0000000..dfefa24
+--- /dev/null
++++ b/vendor/github.com/hyperledger-labs/SmartBFT/internal/bft/pqcm_censor_test.go
+@@ -0,0 +1,94 @@
++package bft
++
++import (
++	"fmt"
++	"sync"
++	"testing"
++	"time"
++
++	"github.com/hyperledger-labs/SmartBFT/pkg/types"
++)
++
++type pqcmInspector struct{}
++
++type pqcmNoTimeouts struct{}
++
++func (pqcmNoTimeouts) OnRequestTimeout([]byte, types.RequestInfo)          {}
++func (pqcmNoTimeouts) OnLeaderFwdRequestTimeout([]byte, types.RequestInfo) {}
++func (pqcmNoTimeouts) OnAutoRemoveTimeout(types.RequestInfo)               {}
++
++type pqcmLog struct{ t *testing.T }
++
++func (l pqcmLog) Debugf(string, ...interface{})     {}
++func (l pqcmLog) Infof(string, ...interface{})      {}
++func (l pqcmLog) Warnf(string, ...interface{})      {}
++func (l pqcmLog) Errorf(f string, a ...interface{}) { l.t.Logf(f, a...) }
++func (l pqcmLog) Panicf(f string, a ...interface{}) { l.t.Fatalf(f, a...) }
++
++func (pqcmInspector) RequestID(req []byte) types.RequestInfo {
++	return types.RequestInfo{ID: string(req), ClientID: "c"}
++}
++
++// Ten marked requests at the head of the pool must not keep the unmarked ones behind them out of the batch.
++func TestPQCMCensoredRequestsSkipped(t *testing.T) {
++	defer func(m []byte) { pqcmCensorMarker = m }(pqcmCensorMarker)
++	pool := NewPool(pqcmLog{t}, pqcmInspector{}, pqcmNoTimeouts{}, PoolOptions{QueueSize: 100, ForwardTimeout: 1e12,
++		ComplainTimeout: 1e12, AutoRemoveTimeout: 1e12, RequestMaxBytes: 1000, SubmitTimeout: 1e9}, nil)
++	defer pool.Close()
++	for i := 0; i < 10; i++ {
++		if err := pool.Submit([]byte(fmt.Sprintf("m%d PQCM-CENSOR-ME", i))); err != nil {
++			t.Fatal(err)
++		}
++	}
++	for i := 0; i < 3; i++ {
++		if err := pool.Submit([]byte(fmt.Sprintf("u%d", i))); err != nil {
++			t.Fatal(err)
++		}
++	}
++	pqcmCensorMarker = nil
++	if b, _ := pool.NextRequests(10, 1e6, false); len(b) != 10 || string(b[0]) != "m0 PQCM-CENSOR-ME" {
++		t.Fatalf("inactive hook changed the batch: %q", b)
++	}
++	pqcmCensorMarker = []byte("PQCM-CENSOR-ME")
++	b, _ := pool.NextRequests(10, 1e6, false)
++	if len(b) != 3 || string(b[0]) != "u0" || string(b[2]) != "u2" {
++		t.Fatalf("want the three unmarked requests, got %q", b)
++	}
++	if pool.Size() != 13 {
++		t.Fatalf("marked requests must stay in the pool, size %d", pool.Size())
++	}
++}
++
++type pqcmCountTimeouts struct {
++	mu    sync.Mutex
++	fired []string
++}
++
++func (h *pqcmCountTimeouts) OnRequestTimeout(r []byte, _ types.RequestInfo) {
++	h.mu.Lock()
++	defer h.mu.Unlock()
++	h.fired = append(h.fired, string(r))
++}
++func (h *pqcmCountTimeouts) OnLeaderFwdRequestTimeout([]byte, types.RequestInfo) {}
++func (h *pqcmCountTimeouts) OnAutoRemoveTimeout(types.RequestInfo)               {}
++
++// The censoring node neither forwards nor complains about a marked request; an unmarked one times out as usual.
++func TestPQCMCensoredRequestsNotForwarded(t *testing.T) {
++	defer func(m []byte) { pqcmCensorMarker = m }(pqcmCensorMarker)
++	pqcmCensorMarker = []byte("PQCM-CENSOR-ME")
++	h := &pqcmCountTimeouts{}
++	pool := NewPool(pqcmLog{t}, pqcmInspector{}, h, PoolOptions{QueueSize: 100, ForwardTimeout: 20 * time.Millisecond,
++		ComplainTimeout: 1e12, AutoRemoveTimeout: 1e12, RequestMaxBytes: 1000, SubmitTimeout: 1e9}, nil)
++	defer pool.Close()
++	for _, r := range []string{"m PQCM-CENSOR-ME", "u"} {
++		if err := pool.Submit([]byte(r)); err != nil {
++			t.Fatal(err)
++		}
++	}
++	time.Sleep(200 * time.Millisecond)
++	h.mu.Lock()
++	defer h.mu.Unlock()
++	if len(h.fired) != 1 || h.fired[0] != "u" {
++		t.Fatalf("want a forward for the unmarked request only, got %q", h.fired)
++	}
++}
+diff --git a/vendor/github.com/hyperledger-labs/SmartBFT/internal/bft/requestpool.go b/vendor/github.com/hyperledger-labs/SmartBFT/internal/bft/requestpool.go
+index d53e31d..2019055 100644
+--- a/vendor/github.com/hyperledger-labs/SmartBFT/internal/bft/requestpool.go
++++ b/vendor/github.com/hyperledger-labs/SmartBFT/internal/bft/requestpool.go
+@@ -307,9 +307,11 @@ func (rp *Pool) NextRequests(maxCount int, maxSizeBytes uint64, check bool) (bat
+ 	count := min(rp.fifo.Len(), maxCount)
+ 	var totalSize uint64
+ 	batch = make([][]byte, 0, count)
+-	element := rp.fifo.Front()
+-	for range count {
++	for element := rp.fifo.Front(); element != nil && len(batch) < count; element = element.Next() {
+ 		req := element.Value.(*requestItem).request
++		if pqcmCensored(req) { // PQCM experiment hook, see pqcm_censor.go
++			continue
++		}
+ 		reqLen := uint64(len(req))
+ 		if totalSize+reqLen > maxSizeBytes {
+ 			rp.logger.Debugf("Returning batch of %d requests totalling %dB as it exceeds threshold of %dB",
+@@ -318,7 +320,6 @@ func (rp *Pool) NextRequests(maxCount int, maxSizeBytes uint64, check bool) (bat
+ 		}
+ 		batch = append(batch, req)
+ 		totalSize += reqLen
+-		element = element.Next()
+ 	}
+ 
+ 	fullS := totalSize >= maxSizeBytes
+@@ -491,6 +492,9 @@ func (rp *Pool) RestartTimers() {
+ 
+ // called by the goroutine spawned by time.AfterFunc
+ func (rp *Pool) onRequestTO(request []byte, reqInfo types.RequestInfo) {
++	if pqcmCensored(request) { // PQCM experiment hook, see pqcm_censor.go
++		return
++	}
+ 	rp.lock.Lock()
+ 
+ 	element, contains := rp.existMap[reqInfo]

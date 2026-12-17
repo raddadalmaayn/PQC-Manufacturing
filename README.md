@@ -33,15 +33,16 @@ result files listed below.
 
 | Item in the paper | Result file (under `results/`) | Produced by |
 |---|---|---|
-| Tables 1-4 (operator attacks, censorship, impact, rating profiles); Table 7 and Figure 2 (history checks) | `rq1_latest.json` | `poc/rq1.py` |
-| Table 5 (Raft-leader censorship) | `rq1_censor_latest.json` (raw: `censor_20261204/`) | `poc/fabric/censorprobe`, `poc/censor_report.py` |
-| Table 6 (signatures) | `bench_latest.json` | `poc/bench.py` |
-| Table 8 (distributed log) | `rq1_net_latest.json` (raw: `net_20261203/`) | `poc/net_bench.py`, `poc/net_report.py` |
+| Operator and Fabric attacks, censorship, impact, rating profiles; history checks and Figure 2 | `rq1_latest.json`; timings: medians in `rq1_repeat_20261216.json` (30 runs, raw: `rq1_repeat_20261216/`) | `poc/rq1.py`, `poc/repeat_rq1.py` |
+| Raft-leader censorship | `rq1_censor_latest.json` (raw: `censor_20261204/`) | `poc/fabric/censorprobe`, `poc/censor_report.py` |
+| BFT-leader censorship | `rq1_bft_local_repeat_20261216.json` (10 repetitions, raw: `bft_local_repeat_20261216/`); first single run: `rq1_bft_local_20261216.json` | `poc/fabric/bft/`, `poc/fabric/censorprobe`, `poc/bft_report.py` |
+| Signatures | `bench_latest.json` | `poc/bench.py` |
+| Distributed log | `rq1_net_latest.json` (raw: `net_20261203/`) | `poc/net_bench.py`, `poc/net_report.py` |
 | Figure 3 (latency breakdown) | `rq1_net_tls_latest.json`, `fabric_baseline_20261204/`; single host: `am_unified/phase12-20260812T032452Z/bt50ms/seq/analysis.json` | `poc/net_tls_report.py`; the am-unified harness |
-| Table 9 (TLS key exchange on the wire) | `optionb_tls_latest.json` | `poc/tls_groups.py` |
+| TLS key exchange on the wire | `optionb_tls_latest.json` | `poc/tls_groups.py` |
 | Section 5.5 (classically signed records, anchoring) | `demo_latest.json`, `anchor_latest.json`, `anchor_live_latest.json` | `poc/demo.py`, `poc/anchor.py`, `poc/anchor_live.py` |
 | Sections 5.6-5.7 (TLS overhead, Go interoperability, Go client) | `rq1_net_tls_latest.json`, `go_interop_latest.json`, `optionb_tls_goclient_latest.json` | `poc/net_tls_report.py`, `poc/go_interop.py`, `poc/go/cmd/tlsgroup` |
-| Table 10 (guarantees before and after Q-day) | Summary of the rows above | |
+| Guarantees before and after Q-day | Summary of the rows above | |
 
 `results/am_unified/` holds the Fabric result files of our earlier study
 ([raddadalmaayn/am-unified](https://github.com/raddadalmaayn/am-unified)) that Figure 3 uses: the published
@@ -63,8 +64,10 @@ RQ3_MAPPING.md       control mapping of the companion study
 
 The distributed log, the TLS captures, live anchoring and the Raft-censorship run used a four-organization
 Hyperledger Fabric testbed (four desktops on one LAN). The scripts take the machines' addresses, the SSH user and
-key from `poc/lab.env`, which is not committed; copy `poc/lab.env.example` and fill it in. The orderer patch and
-the step-by-step record of the censorship run are in `poc/fabric/` (`PLAN.md`).
+key from `poc/lab.env`, which is not committed; copy `poc/lab.env.example` and fill it in. The orderer patches and
+the step-by-step records of the censorship runs are in `poc/fabric/` (`PLAN.md` for Raft, `PLAN_BFT.md` for BFT).
+The BFT run needs no testbed: `poc/fabric/bft/make_bft.sh BIN_DIR local` and `run_local.sh` start four orderers
+on one machine with a fresh test certificate authority.
 
 ## Redaction
 

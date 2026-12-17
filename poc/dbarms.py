@@ -150,6 +150,37 @@ class LedgerReader:
         return True, "rows match digest" + (" and earlier digest" if had else " (no earlier digest)"), st
 
 
+class AnchoredLedgerReader(LedgerReader):
+    """A reader of a ledger database whose operator publishes each signed digest to external append-only storage
+    (SQL Ledger's digest storage: immutable blob storage or a separate trusted ledger). The reader may arrive years
+    later with nothing of its own: it fetches every anchored digest and checks that the served history extends each
+    one. Two signed digests with the same count and different heads prove a fork to anyone. What changed after the
+    last anchored digest is not covered: the anchoring interval is the exposure window."""
+
+    def read_anchored(self, rows: list[dict], digest: dict, anchors: list[dict]):
+        st = pqlog.State(self.policy)
+        for d in anchors:
+            if d["alg"] != self.alg or not sigs.verify(self.alg, self.pub, d["body"].encode(), bytes.fromhex(d["sig"]),
+                                                       CTX_DIGEST):
+                return False, "anchored digest signature invalid", st, False
+        # Same order as every other reader: the served history and its signatures first, then the anchors.
+        ok, why, st = self.read(rows, digest)
+        if not ok:
+            return False, why, st, False
+        for d in anchors:
+            if same_count_conflict(d, digest, self.alg, self.pub):
+                return False, "served digest conflicts with an anchored digest (fork, provable)", st, True
+        heads = chain_heads(rows)
+        for d in anchors:
+            _, count, head = d["body"].split("\n")[:3]
+            n = int(count)
+            if n > len(rows):
+                return False, f"rollback: {len(rows)} rows, an anchored digest covers {n}", st, False
+            if n and heads[n - 1].hex() != head:
+                return False, "history changed before an anchored digest", st, False
+        return True, f"rows match the signed digest and all {len(anchors)} anchored digests", st, False
+
+
 def same_count_conflict(d1: dict, d2: dict, alg: str, pub: bytes) -> bool:
     """Two operator-signed digests, same count, different heads. Only useful
     if readers actually exchange digests (which is what witnesses do)."""

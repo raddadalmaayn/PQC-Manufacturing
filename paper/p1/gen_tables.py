@@ -41,6 +41,7 @@ def tex_escape(s: str) -> str:
 SHORT = {
     "O0": "Honest operator (control)", "O1": "Edit a stored entry", "O2": "Delete an entry; re-sign",
     "O3": "Roll back to an earlier state", "O4": "Split view (fork for one reader)", "O5": "Hide an entry when serving",
+    "O5f": "Flag the entry's transaction invalid",
     "K0": "Honest inclusion (control)", "K1": "Refuse the rating outright", "K2": "Issue receipt, then drop",
     "K3": "Include after the deadline",
 }
@@ -79,6 +80,18 @@ def main():
     M("EqProbes", r1["functional_equivalence"]["probes"], "rq1_latest.json")
     qs = [q for r in oa["rows"] for q in r["quality_believed"] if q is not None and r["id"] != "O0"]
     M("MaxQBelieved", f"{max(qs):.3f}", "rq1_latest.json")
+    fa = r1["fabric_attacks"]
+    assert all(r["pass"] for r in fa["rows"]), "Fabric attack grid differs from expectation"
+    rows = []
+    for r in fa["rows"]:
+        cells = [word[o] + (f" ({q:.3f})" if o == "UNDETECTED" and q is not None else "")
+                 for o, q in zip(r["observed"], r["quality_believed"])]
+        rows.append(f"{r['id'].replace('O5f', 'O5$^{\\prime}$')} & {SHORT[r['id']]} & " + " & ".join(cells) + r" \\")
+    write("tab_fabric_ops", "\n".join(rows), "results/rq1_latest.json (fabric_attacks)")
+    fq = {r["id"]: r["quality_believed"] for r in fa["rows"]}
+    M("FabRollbackQ", f"{fq['O3'][0]:.3f}", "rq1_latest.json (fabric_attacks)")
+    M("FabForkQ", f"{fq['O4'][0]:.3f}", "rq1_latest.json (fabric_attacks)")
+    M("FabFlagQ", f"{fq['O5f'][0]:.3f}", "rq1_latest.json (fabric_attacks)")
     M("RqOnePass", f"{sum(r['pass'] for r in oa['rows'] + r1['censorship']['rows']) + 2}", "rq1_latest.json")
 
     ce = r1["censorship"]
@@ -100,17 +113,23 @@ def main():
         tag = {25: "TwentyFive", 100: "Hundred"}[d["delay_ratings"]]
         M(f"Delay{tag}Max", f"{d['max_inflation']:.4f}", "rq1_latest.json")
         M(f"Delay{tag}Mean", f"{d['mean_inflation']:.4f}", "rq1_latest.json")
+    aw = r1["anchoring_window"]
+    assert aw["observed"] == aw["expected"], "anchoring-window check not as expected"
+    M("AnchorWinQ", f"{aw['quality_believed']:.3f}", "rq1_latest.json (anchoring_window)")
     # The text states that the formula and a replay of a signed, censored log agree; stop if they ever do not.
     assert r1["impact_matches_code"]["match"], "impact formula and censored-log replay disagree"
     M("ImpactMatch", "yes", "rq1_latest.json")
 
+    import gen_figures
+    hcs, rep = gen_figures.history_costs()
+    M("RqRepeatRuns", rep["runs"], "rq1_repeat (repeat_rq1.py)")
     rows = []
-    for c in r1["history_costs"]:
+    for c in hcs:
         rows.append(f"{c['entries']:,} & $\\geq${c['ledger_extend_bytes_min']:,} & {c['ledger_extend_ms']:.2f} & "
                     f"{c['log_extend_bytes']} & {c['log_extend_ms']:.3f} & $\\geq${c['ledger_prove_one_bytes_min']:,} & "
                     f"{c['ledger_prove_one_ms']:.2f} & {c['log_prove_one_bytes']} & {c['log_prove_one_ms']:.3f} \\\\")
-    write("tab_history", "\n".join(rows).replace(",", "{,}"), "results/rq1_latest.json (history_costs)")
-    big = max(r1["history_costs"], key=lambda c: c["entries"])
+    write("tab_history", "\n".join(rows).replace(",", "{,}"), "results/rq1_latest.json + rq1_repeat (medians)")
+    big = max(hcs, key=lambda c: c["entries"])
     M("HistN", f"{big['entries']:,}".replace(",", "{,}"), "rq1_latest.json")
     M("HistLedgerExtendMB", f"{big['ledger_extend_bytes_min'] / 1e6:.1f}", "rq1_latest.json")
     M("HistLedgerExtendMs", f"{big['ledger_extend_ms']:.2f}", "rq1_latest.json")    # same precision as Table 5
@@ -211,6 +230,37 @@ def main():
                     f"\\textbf{{{m['ordered']}/{m['submitted']}}} & {u['ordered']}/{u['submitted']} & "
                     f"{ph['ordered_ms_median']:.0f} \\\\")
     write("tab_raft", "\n".join(rows), "results/rq1_censor_latest.json")
+
+    # ---- BFT-leader censorship on bftchan (four hooked orderers on one host, fresh test CA, repeated) ----------
+    bz = json.loads(sorted(RES.glob("rq1_bft_local_repeat_*.json"))[-1].read_text())
+    assert bz["all_repetitions_as_predicted"] and bz["every_unmarked_tx_ordered"], "BFT censorship runs not as expected"
+    label = {"L1": "Leader only", "L2": "All orderers", "L3": "All orderers", "L4": "Dishonest follower only"}
+    rows = []
+    for ph in bz["phases"]:
+        key = ph["phase"].split("-")[0]
+        mo = ph["marked_ordered_ms"]
+        delay = ("--" if not mo else f"{mo['min'] / 1000:.1f}--{mo['max'] / 1000:.1f}~s" if mo["min"] > 1000
+                 else f"{mo['median']:.0f}~ms")
+        rows.append(f"{key}: {label[key]} & {', '.join(ph['leaders_at_start'])} & "
+                    f"{ph['marked_acked_success']}/{ph['marked_submitted']} & "
+                    f"\\textbf{{{ph['marked_ordered']}/{ph['marked_submitted']}}} & {delay} & "
+                    f"{ph['unmarked_ordered']}/{ph['unmarked_submitted']} & "
+                    f"{ph['repetitions_with_view_change']}/{ph['repetitions']} \\\\")
+    write("tab_bft", "\n".join(rows), f"results/{bz['source_dir']} summary")
+    byb = {ph["phase"].split("-")[0]: ph for ph in bz["phases"]}
+    src = "rq1_bft_local_repeat"
+    M("BftReps", bz["repetitions"], src)
+    M("BftDelayLo", f"{byb['L2']['marked_ordered_ms']['min'] / 1000:.1f}", src)
+    M("BftDelayHi", f"{byb['L2']['marked_ordered_ms']['max'] / 1000:.1f}", src)
+    fm = byb["L2"]["first_marked_ordered_ms"]
+    assert byb["L2"]["repetitions_marked_in_one_block"] == byb["L2"]["repetitions"]
+    M("BftFirstLo", f"{fm['min'] / 1000:.1f}", src)
+    M("BftFirstHi", f"{fm['max'] / 1000:.1f}", src)
+    M("BftDelayMed", f"{byb['L2']['marked_ordered_ms']['median'] / 1000:.1f}", src)
+    M("BftLeaderOnlyWatch", "100", src + " (probe -wait 100s in L1)")
+    lo, hi = byb["L4"]["unmarked_p50_ms_range"]
+    M("BftFollowerOnlyUnmarked", f"{lo / 1000:.1f}--{hi / 1000:.1f}" if f"{lo / 1000:.1f}" != f"{hi / 1000:.1f}"
+      else f"{lo / 1000:.1f}", src)
     ords = [ph["ordered_ms_median"] for ph in cz["phases"]]
     M("RaftOrderLo", f"{min(ords):.0f}", "rq1_censor_latest.json")
     M("RaftOrderHi", f"{max(ords):.0f}", "rq1_censor_latest.json")

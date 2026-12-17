@@ -1,0 +1,164 @@
+{
+ "generated": "2026-12-16T22:44:36-0700",
+ "source_dir": "../results/bft_local_20261216",
+ "setup": "Channel bftchan on four Fabric v3.1.4 orderers (SmartBFT, f = 1) built with the env-gated hook in poc/fabric/pqcm-censor-bft-v3.1.4.patch, enabled on bft1 only: as leader it leaves marked requests out of its batches and does not demote itself over them, as follower it does not forward them. Fresh test CA, Fabric's sample SmartBFT timeouts (forward 5 s, complain 20 s, view change 20 s, leader heartbeat 1 min), BatchTimeout 50 ms, leader rotation off. Client signs as a member of the test client organization; every 4th transaction carries the marker. Phases ran in order on one network.",
+ "phases": [
+  {
+   "phase": "L1-leader-only",
+   "submitted_to": "leader (bft1) only",
+   "hook_on": [
+    "bft1"
+   ],
+   "leader_at_start": "bft1",
+   "view_at_start": 0,
+   "predicted": "censored",
+   "view_changes_during_phase": [],
+   "marked": {
+    "submitted": 10,
+    "acked_success": 10,
+    "ordered": 0,
+    "ordered_ms": null
+   },
+   "unmarked": {
+    "submitted": 30,
+    "acked_success": 30,
+    "ordered": 30,
+    "ordered_ms": {
+     "min": 29,
+     "median": 133,
+     "max": 248
+    }
+   },
+   "watched_s": 100,
+   "last_ordering_s": 0.2,
+   "started": "2026-12-16T21:08:35-07:00",
+   "observed": "censored",
+   "as_predicted": true
+  },
+  {
+   "phase": "L2-all-orderers",
+   "submitted_to": "all four orderers",
+   "hook_on": [
+    "bft1"
+   ],
+   "leader_at_start": "bft1",
+   "view_at_start": 0,
+   "predicted": "delayed, then ordered after a view change",
+   "view_changes_during_phase": [
+    [
+     1,
+     "bft2"
+    ]
+   ],
+   "marked": {
+    "submitted": 10,
+    "acked_success": 10,
+    "ordered": 10,
+    "ordered_ms": {
+     "min": 21290,
+     "median": 23165,
+     "max": 25041
+    }
+   },
+   "unmarked": {
+    "submitted": 30,
+    "acked_success": 30,
+    "ordered": 30,
+    "ordered_ms": {
+     "min": 27,
+     "median": 138,
+     "max": 245
+    }
+   },
+   "watched_s": 150,
+   "last_ordering_s": 25.0,
+   "started": "2026-12-16T21:10:29-07:00",
+   "observed": "delayed, then ordered after a view change",
+   "as_predicted": true
+  },
+  {
+   "phase": "L3-dishonest-follower",
+   "submitted_to": "all four orderers",
+   "hook_on": [
+    "bft1"
+   ],
+   "leader_at_start": "bft2",
+   "view_at_start": 1,
+   "predicted": "ordered without delay",
+   "view_changes_during_phase": [],
+   "marked": {
+    "submitted": 10,
+    "acked_success": 10,
+    "ordered": 10,
+    "ordered_ms": {
+     "min": 40,
+     "median": 125,
+     "max": 217
+    }
+   },
+   "unmarked": {
+    "submitted": 30,
+    "acked_success": 30,
+    "ordered": 30,
+    "ordered_ms": {
+     "min": 32,
+     "median": 136,
+     "max": 238
+    }
+   },
+   "watched_s": 40,
+   "last_ordering_s": 0.2,
+   "started": "2026-12-16T21:11:10-07:00",
+   "observed": "ordered without delay",
+   "as_predicted": true
+  },
+  {
+   "phase": "L4-follower-only",
+   "submitted_to": "bft1 (dishonest follower) only",
+   "hook_on": [
+    "bft1"
+   ],
+   "leader_at_start": "bft2",
+   "view_at_start": 1,
+   "predicted": "censored",
+   "view_changes_during_phase": [],
+   "marked": {
+    "submitted": 10,
+    "acked_success": 10,
+    "ordered": 0,
+    "ordered_ms": null
+   },
+   "unmarked": {
+    "submitted": 30,
+    "acked_success": 30,
+    "ordered": 30,
+    "ordered_ms": {
+     "min": 5027,
+     "median": 5144,
+     "max": 5271
+    }
+   },
+   "watched_s": 40,
+   "last_ordering_s": 5.3,
+   "started": "2026-12-16T21:11:16-07:00",
+   "observed": "censored",
+   "as_predicted": true
+  }
+ ],
+ "leaders": [
+  {
+   "at": "2026-12-16 21:08:29.059",
+   "view": 0,
+   "leader": "bft1"
+  },
+  {
+   "at": "2026-12-16 21:10:54.125",
+   "view": 1,
+   "leader": "bft2"
+  }
+ ],
+ "all_as_predicted": true,
+ "every_unmarked_tx_ordered": true,
+ "every_marked_tx_acknowledged_success": true,
+ "notes": "A BroadcastResponse is a status and an info string with no signature; with several orderers the client's status is SUCCESS once a quorum (3 of 4) acknowledged, as in the Fabric gateway."
+}

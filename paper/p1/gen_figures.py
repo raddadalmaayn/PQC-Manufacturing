@@ -1,7 +1,8 @@
 """Figures for the P1 manuscript, generated from the result files (system python3 with matplotlib).
 
 fig_history.pdf  Cost of keeping a reader's view current: ledger database (linear) vs
-                 witnessed log (logarithmic), from results/rq1_latest.json (history_costs).
+                 witnessed log (logarithmic), from results/rq1_latest.json (history_costs; times are medians over
+                 the runs in results/rq1_repeat_<date>.json).
 Two panels instead of a dual axis (bytes and milliseconds are different measures).
 Series colors: reference palette slots 1-2 (#2a78d6, #eb6834), validated on white
 (CVD dE 24.7); identity also carried by marker shape and direct labels, so the
@@ -42,9 +43,19 @@ def thousands(x, _):
     return f"{x:,.0f}" if x >= 1 else f"{x:g}"
 
 
+def history_costs():
+    """History-check costs: byte counts from rq1_latest.json (identical in every run), times as the median over the
+    repeated runs of poc/repeat_rq1.py (results/rq1_repeat_<date>.json), which also checks the outcomes agree."""
+    hc = json.loads((RES / "rq1_latest.json").read_text())["history_costs"]
+    rep = json.loads(sorted(RES.glob("rq1_repeat_*.json"))[-1].read_text())
+    assert rep["every_run_all_checks_as_expected"] and rep["outcomes_identical_across_runs"]
+    med = {t["entries"]: t for t in rep["history_cost_timing"]}
+    return [{k: (med[c["entries"]][k]["median"] if k.endswith("_ms") else v) for k, v in c.items()} for c in hc], rep
+
+
 def main():
     OUT.mkdir(exist_ok=True)
-    hc = json.loads((RES / "rq1_latest.json").read_text())["history_costs"]
+    hc, _ = history_costs()
     n = [c["entries"] for c in hc]
     series = {
         "bytes": ([c["ledger_extend_bytes_min"] for c in hc], [c["log_extend_bytes"] for c in hc]),

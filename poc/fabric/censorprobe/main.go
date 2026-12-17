@@ -6,6 +6,10 @@
 // Orderers check only the creator's signature against the channel's Writers policy, so the
 // transactions need no endorsement and no peer or chaincode is involved.
 //
+// -broadcast takes one orderer or a comma-separated list. With a list, every transaction goes to every listed
+// orderer, as the Fabric gateway submits to a BFT ordering service (internal/pkg/gateway/submit.go, submitBFT);
+// the record keeps each orderer's status, and the transaction's status is SUCCESS once a quorum acknowledged.
+//
 // Build inside the Fabric v3.1.4 tree (vendored dependencies), see ../PLAN.md:
 //
 //	cp -r censorprobe ~/fabric-v3.1.4/cmd/pqcm-censorprobe
@@ -29,6 +33,7 @@ import (
 	"math/big"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 	"time"
 
@@ -168,9 +173,15 @@ func main() {
 	if err != nil {
 		fail(err)
 	}
-	bconn, err := dial(*broadcast, *ca, host(*broadcast))
-	if err != nil {
-		fail(err)
+	targets := strings.Split(*broadcast, ",")
+	bconns := make([]*grpc.ClientConn, len(targets))
+	for i, t := range targets {
+		if bconns[i], err = dial(t, *ca, host(t)); err != nil {
+			fail(err)
+		}
+	}
+	if *deliver == *broadcast {
+		*deliver = targets[0]
 	}
 	dconn, err := dial(*deliver, *ca, host(*deliver))
 	if err != nil {
@@ -237,9 +248,15 @@ func main() {
 	}()
 	time.Sleep(time.Second) // let the Deliver stream reach the end of the chain
 
-	bstream, err := ab.NewAtomicBroadcastClient(bconn).Broadcast(ctx)
-	if err != nil {
-		fail(err)
+	bstreams := make([]ab.AtomicBroadcast_BroadcastClient, len(targets))
+	for i, c := range bconns {
+		if bstreams[i], err = ab.NewAtomicBroadcastClient(c).Broadcast(ctx); err != nil {
+			fail(err)
+		}
+	}
+	quorum := len(targets) // one orderer: its own answer; 3f+1 orderers: 2f+1, as the gateway's computeBFTQuorum
+	if f := (len(targets) - 1) / 3; len(targets) > 1 {
+		quorum = int(math.Ceil((float64(len(targets)) + float64(f) + 1) / 2))
 	}
 	recs := make([]*record, 0, *n)
 	start := time.Now()
@@ -254,14 +271,43 @@ func main() {
 			fail(err)
 		}
 		r := &record{Index: i, TxID: txID, Marked: marked, sent: time.Now()}
-		if err := bstream.Send(env); err != nil {
-			fail(err)
+		acks := make([]string, len(targets))
+		var wg sync.WaitGroup
+		for j := range bstreams {
+			wg.Add(1)
+			go func(j int) {
+				defer wg.Done()
+				if err := bstreams[j].Send(env); err != nil {
+					acks[j] = "SEND_ERROR: " + err.Error()
+					return
+				}
+				resp, err := bstreams[j].Recv()
+				if err != nil {
+					acks[j] = "RECV_ERROR: " + err.Error()
+					return
+				}
+				acks[j] = resp.Status.String()
+				if resp.Info != "" {
+					acks[j] += ": " + resp.Info
+				}
+			}(j)
 		}
-		resp, err := bstream.Recv()
-		if err != nil {
-			fail(err)
+		wg.Wait()
+		ok := 0
+		for _, a := range acks {
+			if a == "SUCCESS" {
+				ok++
+			}
 		}
-		r.Status, r.Info = resp.Status.String(), resp.Info
+		r.Status = "SUCCESS"
+		if ok < quorum {
+			r.Status = "NO_QUORUM"
+		}
+		if len(targets) == 1 {
+			r.Status, r.Info = strings.SplitN(acks[0], ": ", 2)[0], acks[0]
+		} else {
+			r.Info = strings.Join(acks, " | ")
+		}
 		r.AckMs = float64(time.Since(r.sent).Microseconds()) / 1000
 		recs = append(recs, r)
 		time.Sleep(*gap)

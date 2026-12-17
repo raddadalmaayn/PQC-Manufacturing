@@ -1,0 +1,119 @@
+{
+ "generated": "2026-12-16T22:44:36-0700",
+ "source_dir": "bft_local_repeat_20261216",
+ "setup": "Channel bftchan on four Fabric v3.1.4 orderers (SmartBFT, f = 1) built with the env-gated hook in poc/fabric/pqcm-censor-bft-v3.1.4.patch, enabled on bft1 only: as leader it leaves marked requests out of its batches and does not demote itself over them, as follower it does not forward them. Fresh test CA, Fabric's sample SmartBFT timeouts (forward 5 s, complain 20 s, view change 20 s, leader heartbeat 1 min), BatchTimeout 50 ms, leader rotation off. Client signs as a member of the test client organization; every 4th transaction carries the marker. Phases ran in order on one network.",
+ "repetitions": 10,
+ "fresh_network_each_repetition": true,
+ "phases": [
+  {
+   "phase": "L1-leader-only",
+   "submitted_to": "leader (bft1) only",
+   "predicted": "censored",
+   "repetitions": 10,
+   "as_predicted": 10,
+   "leaders_at_start": [
+    "bft1"
+   ],
+   "marked_submitted": 100,
+   "marked_acked_success": 100,
+   "marked_ordered": 0,
+   "marked_ordered_ms": null,
+   "unmarked_submitted": 300,
+   "unmarked_ordered": 300,
+   "unmarked_p50_ms_range": [
+    119,
+    141
+   ],
+   "repetitions_with_view_change": 0,
+   "first_marked_ordered_ms": null,
+   "repetitions_marked_in_one_block": 0
+  },
+  {
+   "phase": "L2-all-orderers",
+   "submitted_to": "all four orderers",
+   "predicted": "delayed, then ordered after a view change",
+   "repetitions": 10,
+   "as_predicted": 10,
+   "leaders_at_start": [
+    "bft1"
+   ],
+   "marked_submitted": 100,
+   "marked_acked_success": 100,
+   "marked_ordered": 100,
+   "marked_ordered_ms": {
+    "min": 21340,
+    "median": 23201,
+    "max": 25077
+   },
+   "unmarked_submitted": 300,
+   "unmarked_ordered": 300,
+   "unmarked_p50_ms_range": [
+    111,
+    143
+   ],
+   "repetitions_with_view_change": 10,
+   "first_marked_ordered_ms": {
+    "min": 25023,
+    "median": 25028,
+    "max": 25077
+   },
+   "repetitions_marked_in_one_block": 10
+  },
+  {
+   "phase": "L3-dishonest-follower",
+   "submitted_to": "all four orderers",
+   "predicted": "ordered without delay",
+   "repetitions": 10,
+   "as_predicted": 10,
+   "leaders_at_start": [
+    "bft2"
+   ],
+   "marked_submitted": 100,
+   "marked_acked_success": 100,
+   "marked_ordered": 100,
+   "marked_ordered_ms": {
+    "min": 16,
+    "median": 129,
+    "max": 401
+   },
+   "unmarked_submitted": 300,
+   "unmarked_ordered": 300,
+   "unmarked_p50_ms_range": [
+    114,
+    163
+   ],
+   "repetitions_with_view_change": 0,
+   "first_marked_ordered_ms": {
+    "min": 85,
+    "median": 104,
+    "max": 134
+   },
+   "repetitions_marked_in_one_block": 0
+  },
+  {
+   "phase": "L4-follower-only",
+   "submitted_to": "bft1 (dishonest follower) only",
+   "predicted": "censored",
+   "repetitions": 10,
+   "as_predicted": 10,
+   "leaders_at_start": [
+    "bft2"
+   ],
+   "marked_submitted": 100,
+   "marked_acked_success": 100,
+   "marked_ordered": 0,
+   "marked_ordered_ms": null,
+   "unmarked_submitted": 300,
+   "unmarked_ordered": 300,
+   "unmarked_p50_ms_range": [
+    5116,
+    5134
+   ],
+   "repetitions_with_view_change": 0,
+   "first_marked_ordered_ms": null,
+   "repetitions_marked_in_one_block": 0
+  }
+ ],
+ "all_repetitions_as_predicted": true,
+ "every_unmarked_tx_ordered": true
+}

@@ -34,6 +34,7 @@ import sys
 import time
 
 import dbarms
+import fabric_block
 import pqlog
 import sigs
 from common import REAL_BUNDLES, RESULTS, environment, load_bundle
@@ -186,14 +187,14 @@ ATTACKS = {
     "O4": "split view: a second reader gets a fork without the newest negative",
     "O5": "hide a negative rating when serving; honest digest/checkpoint kept",
 }
-ARMS_OP = ["signed-db", "ledger-db kept", "ledger-db new", "log kept", "log new"]
+ARMS_OP = ["signed-db", "ledger-db kept", "ledger-db new", "ledger-db anchored", "log kept", "log new"]
 EXPECTED_OP = {
-    "O0": ["ACCEPTED"] * 5,
-    "O1": ["DETECTED"] * 5,
-    "O2": ["UNDETECTED", "DETECTED", "UNDETECTED", "DETECTED", "DETECTED"],
-    "O3": ["UNDETECTED", "DETECTED", "UNDETECTED", "DETECTED", "DETECTED"],
-    "O4": ["UNDETECTED", "UNDETECTED", "UNDETECTED", "PROVEN", "PROVEN"],
-    "O5": ["UNDETECTED", "DETECTED", "DETECTED", "DETECTED", "DETECTED"],
+    "O0": ["ACCEPTED"] * 6,
+    "O1": ["DETECTED"] * 6,        # every reader stops at the edited entry's own signature
+    "O2": ["UNDETECTED", "DETECTED", "UNDETECTED", "DETECTED", "DETECTED", "DETECTED"],
+    "O3": ["UNDETECTED", "DETECTED", "UNDETECTED", "DETECTED", "DETECTED", "DETECTED"],
+    "O4": ["UNDETECTED", "UNDETECTED", "UNDETECTED", "PROVEN", "PROVEN", "PROVEN"],
+    "O5": ["UNDETECTED", "DETECTED", "DETECTED", "DETECTED", "DETECTED", "DETECTED"],
 }
 
 
@@ -238,9 +239,16 @@ def run_ledger_db(w: World, attack: str):
         assert db.submit(e)[0]
     for r in (kx, ky):
         assert r.read(db.serve(), db.digest())[0]
+    anchors = [db.digest()]                                   # published to external append-only storage
     for e in w.h20[18:]:
         assert db.submit(e)[0]
     honest_rows, honest_digest = db.serve(), db.digest()
+    anchors.append(honest_digest)
+    mka = lambda: dbarms.AnchoredLedgerReader(w.policy, "pqcm.lab/rq1-db", w.db_key.alg, w.db_key.public)
+
+    def anchored(view, dig):
+        ok, why, st, proven = mka().read_anchored(view, dig, anchors)
+        return (classify(attack, ok, proven), why, w.quality(st) if ok else None)
     R2, R6 = 15, 19
     if attack == "O1":
         db.db.execute("UPDATE rows SET entry = ? WHERE seq = ?",
@@ -264,7 +272,8 @@ def run_ledger_db(w: World, attack: str):
         okn, whyn, stn = mk().read(view, dig)
         note = " (provable only if readers exchanged digests)" if conflict else ""
         return [(classify(attack, ok), why + note, w.quality(st) if ok else None),
-                (classify(attack, okn), whyn + note, w.quality(stn) if okn else None)]
+                (classify(attack, okn), whyn + note, w.quality(stn) if okn else None),
+                anchored(view, dig)]
     elif attack == "O5":
         view, dig = db.serve(f"seq != {R6}"), honest_digest
     else:
@@ -273,6 +282,135 @@ def run_ledger_db(w: World, attack: str):
     for r in (kx, mk()):
         ok, why, st = r.read(view, dig)
         out.append((classify(attack, ok), why, w.quality(st) if ok else None))
+    return out + [anchored(view, dig)]
+
+
+def anchoring_window(w: World):
+    """The anchored ledger database's exposure window: delete an entry newer than the last anchored digest, re-sign,
+    and serve the result to a new reader that holds every anchored digest."""
+    db = dbarms.LedgerDB(w.policy, "pqcm.lab/rq1-db", w.db_key)
+    for e in w.h18:
+        assert db.submit(e)[0]
+    anchors = [db.digest()]                                   # last anchor before R7 and R6 arrive
+    for e in w.h20[18:]:
+        assert db.submit(e)[0]
+    db.db.execute("DELETE FROM rows WHERE seq = 19")          # R6, the newest negative rating
+    db.rebuild_chain()
+    r = dbarms.AnchoredLedgerReader(w.policy, "pqcm.lab/rq1-db", w.db_key.alg, w.db_key.public)
+    ok, why, st, _ = r.read_anchored(db.serve(), db.digest(), anchors)
+    return ok, why, w.quality(st) if ok else None
+
+
+# ---------------------------------------------------------------------------
+# Fabric under the same attacks: Fabric-format blocks (header bytes, header and data hashes as Fabric computes
+# them), one transaction per block, ECDSA-signed by a test orderer key. The attacker is the rated supplier's
+# peer, which serves blocks to readers; for the split view (O4) the orderer itself equivocates, since only an
+# orderer can sign a fork. Three reader policies: trust one peer; cross-check another organization's peer;
+# check the post-quantum anchors of Section 5.5.
+# ---------------------------------------------------------------------------
+from cryptography.hazmat.primitives import hashes as _hashes                    # noqa: E402
+from cryptography.hazmat.primitives.asymmetric import ec as _ec                  # noqa: E402
+from cryptography.exceptions import InvalidSignature as _InvalidSignature        # noqa: E402
+
+FAB_SIGHDR = b"pqcm-test-orderer\x00"
+ARMS_FAB = ["fabric one peer", "fabric two orgs", "fabric anchored"]
+EXPECTED_FAB = {
+    "O0": ["ACCEPTED"] * 3,
+    "O1": ["DETECTED"] * 3,
+    "O2": ["DETECTED"] * 3,
+    "O3": ["UNDETECTED", "DETECTED", "DETECTED"],
+    "O4": ["UNDETECTED", "PROVEN", "DETECTED"],
+    "O5": ["DETECTED"] * 3,
+    "O5f": ["UNDETECTED", "DETECTED", "UNDETECTED"],
+}
+FAB_EXTRA = {"O5f": "hide a negative rating by flagging its transaction invalid (peer metadata, not orderer-signed)"}
+
+
+def fabric_chain(entries, key, start=None):
+    blocks, prev = (list(start) if start else []), (fabric_block.header_hash(*start[-1]["hdr"]) if start else b"")
+    for e in entries:
+        n = len(blocks)
+        env = [pqlog.entry_bytes(e)]
+        dh = fabric_block.data_hash(env)
+        sig = key.sign(FAB_SIGHDR + fabric_block.header_bytes(n, prev, dh), _ec.ECDSA(_hashes.SHA256()))
+        blocks.append({"hdr": (n, prev, dh), "env": env, "sig": sig, "flags": [0] * len(env)})
+        prev = fabric_block.header_hash(n, prev, dh)
+    return blocks
+
+
+def fabric_verify(w: World, blocks, pub):
+    """What a block-reading client checks: orderer signature over the header, data hash, previous-hash link;
+    then it replays the transactions the peer marks valid under the shared admission rules. The validation
+    flags (TRANSACTIONS_FILTER) are written by the committing peer and are not covered by the orderer's
+    signature, so the reader takes them from the peer that serves the block."""
+    st = pqlog.State(w.policy)
+    prev = b""
+    for b in blocks:
+        n, bprev, dh = b["hdr"]
+        try:
+            pub.verify(b["sig"], FAB_SIGHDR + fabric_block.header_bytes(n, bprev, dh), _ec.ECDSA(_hashes.SHA256()))
+        except _InvalidSignature:
+            return False, f"block {n}: orderer signature does not verify", st
+        if fabric_block.data_hash(b["env"]) != dh:
+            return False, f"block {n}: data hash does not match the transactions", st
+        if bprev != prev:
+            return False, f"block {n}: previous hash does not link", st
+        prev = fabric_block.header_hash(n, bprev, dh)
+        for env, flag in zip(b["env"], b["flags"]):
+            if flag:
+                continue
+            ok, why = st.apply(json.loads(env))
+            if not ok:
+                return False, f"block {n}: {why}", st
+    return True, f"{len(blocks)} blocks verify", st
+
+
+def run_fabric(w: World, attack: str):
+    key = _ec.generate_private_key(_ec.SECP256R1())
+    pub = key.public_key()
+    honest = fabric_chain(w.h20, key)                         # what every honest organization's peer holds
+    anchors = {17: fabric_block.header_hash(*honest[17]["hdr"]), 19: fabric_block.header_hash(*honest[19]["hdr"])}
+    i_r2, i_r6 = w.h20.index(w.R["R2"]), w.h20.index(w.R["R6"])
+    view = [dict(b) for b in honest]
+    if attack == "O1":                                        # edit a stored transaction, header kept
+        view[i_r2] = dict(view[i_r2], env=[pqlog.entry_bytes(edited(w.R["R2"], 0.95))])
+    elif attack == "O2":                                      # delete the block that holds R2
+        view = view[:i_r2] + view[i_r2 + 1:]
+    elif attack == "O3":                                      # roll back: serve an earlier, shorter chain
+        view = view[:15]
+    elif attack == "O4":                                      # the orderer signs a fork without R6, plus R8
+        view = fabric_chain([w.R["R7"], w.R["R8"]], key, start=honest[:i_r6])
+    elif attack == "O5":                                      # hide R6's transaction, signed header kept
+        view[i_r6] = dict(view[i_r6], env=[])
+    elif attack == "O5f":                                     # same, by flagging R6's transaction invalid
+        view[i_r6] = dict(view[i_r6], flags=[11])             # 11 = MVCC_READ_CONFLICT
+    out = []
+    ok, why, st = fabric_verify(w, view, pub)                 # 1: trust one peer
+    out.append((classify(attack, ok), why, w.quality(st) if ok else None))
+    if ok:                                                    # 2: cross-check another organization's peer
+        if len(view) < len(honest):
+            out.append((classify(attack, False), f"served {len(view)} blocks, another organization's peer holds "
+                                                  f"{len(honest)}", None))
+        else:
+            fork = next((n for n in range(len(view)) if view[n]["hdr"] != honest[n]["hdr"]), None)
+            flagdiff = next((n for n in range(len(view)) if view[n]["flags"] != honest[n]["flags"]), None)
+            if fork is None and flagdiff is not None:
+                out.append((classify(attack, False), f"block {flagdiff}: validation flags differ from another "
+                                                     f"organization's peer", None))
+            elif fork is None:
+                out.append((classify(attack, True), "matches another organization's peer", w.quality(st)))
+            else:
+                out.append((classify(attack, False, proven=True),
+                            f"block {fork}: two orderer-signed blocks at the same height (fork, provable)", None))
+    else:
+        out.append((classify(attack, False), why, None))
+    if ok:                                                    # 3: check the post-quantum anchors
+        bad = next((f"block {n}: {'missing' if n >= len(view) else 'header hash differs from its anchor'}"
+                    for n, h in sorted(anchors.items())
+                    if n >= len(view) or fabric_block.header_hash(*view[n]["hdr"]) != h), None)
+        out.append((classify(attack, bad is None), bad or "matches every anchor", w.quality(st) if bad is None else None))
+    else:
+        out.append((classify(attack, False), why, None))
     return out
 
 
@@ -608,6 +746,19 @@ def main() -> int:
                      "quality_believed": [None if c[2] is None else round(c[2], 4) for c in cells]})
         print(f"{'ok ' if ok else 'XX '}{aid:3s} {label:66s} " + " ".join(f"{o:15s}" for o in obs))
 
+    # Part 1b: Fabric under the same attacks (three reader policies)
+    fgrid = []
+    print(f"\n{'':4s} {'Fabric, same attacks':66s} " + " ".join(f"{a:15s}" for a in ARMS_FAB))
+    for aid, label in {**ATTACKS, **FAB_EXTRA}.items():
+        cells = run_fabric(w, aid)
+        obs = [c[0] for c in cells]
+        ok = obs == EXPECTED_FAB[aid]
+        fails += not ok
+        fgrid.append({"id": aid, "attack": label, "observed": obs, "expected": EXPECTED_FAB[aid], "pass": ok,
+                      "details": [c[1] for c in cells],
+                      "quality_believed": [None if c[2] is None else round(c[2], 4) for c in cells]})
+        print(f"{'ok ' if ok else 'XX '}{aid:3s} {label:66s} " + " ".join(f"{o:15s}" for o in obs))
+
     # Part 2
     kgrid = []
     mstat, mdetail, mq = run_multilog(w)
@@ -656,12 +807,21 @@ def main() -> int:
               f" {c['ledger_prove_one_ms']:>8} ms | log {c['log_prove_one_bytes']:>4} B {c['log_prove_one_ms']} ms")
 
     fails += not equiv
-    total = len(grid) + len(kgrid) + 2
+    w_ok, w_why, w_q = anchoring_window(w)
+    print(f"\nAnchored ledger DB, entry newer than the last anchored digest deleted: "
+          f"{'UNDETECTED' if w_ok else 'DETECTED'} ({w_why}); quality believed {w_q}")
+    fails += w_ok is not True                                  # expected: missed (the exposure window)
+    total = len(grid) + len(fgrid) + len(kgrid) + 3
     print(f"\n{total - fails}/{total} checks as expected; {time.time() - t0:.1f} s")
 
     out = {"generated": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "environment": environment(),
            "functional_equivalence": {"probes": len(probes), "identical": equiv, "vectors": vectors},
            "operator_attacks": {"arms": ARMS_OP, "rows": grid, "honest_quality": round(honest_q, 4)},
+           "fabric_attacks": {"arms": ARMS_FAB, "rows": fgrid,
+                              "setup": "Fabric-format blocks (DER header, SHA-256 header and data hashes), one "
+                                       "transaction per block, ECDSA P-256 test orderer key; attacker = the rated "
+                                       "supplier's peer, plus an equivocating orderer for O4; anchors = PQ-log "
+                                       "anchors of the header hashes at heights 18 and 20"},
            "censorship": {"arms": ARMS_K, "rows": kgrid,
                           "quality_with_R6": round(with_r6_q, 4), "quality_R6_censored": round(censored_q, 4),
                           "multilog_quality": mq},
@@ -669,8 +829,12 @@ def main() -> int:
            "censorship_sensitivity": sens,
            "impact_matches_code": {"match": match, "formula": expect_q, "log_replay": got_q},
            "history_costs": costs,
-           "pending": ["Fabric Raft arm with a patched (censoring) leader", "Fabric + PQ anchoring",
-                       "Fabric BFT channel (stretch)", "gRPC TLS packet capture (Option B)",
+           "anchoring_window": {"check": "delete an entry newer than the last anchored digest; new reader holds all "
+                                         "anchored digests", "expected": "UNDETECTED",
+                                "observed": "UNDETECTED" if w_ok else "DETECTED", "detail": w_why,
+                                "quality_believed": w_q},
+           "pending": ["Fabric BFT channel with a censoring leader (testbed)",
+                       "tampered Fabric peer on a test channel (testbed)", "gRPC TLS packet capture (Option B)",
                        "networked log and witnesses on the four-org LAN testbed"],
            "notes": "Ratings and the impact stream are SYNTHETIC. Jobs are real Ender-3 bundles re-attested "
                     "under fresh PQ keys. Time is logical. Laptop, single process, no network."}
@@ -704,7 +868,15 @@ def to_markdown(r: dict) -> str:
           f"Log readers require witness cosignatures no older than {MAX_AGE} time units. That freshness rule is what "
           f"stops a *new* reader from accepting an old, authentic checkpoint (O3); a ledger-database digest has no "
           f"equivalent, because the operator can sign a fresh digest for any view.", "",
-          "## Censorship at submission", "",
+          "## Fabric under the same attacks", "",
+          r["fabric_attacks"]["setup"] + ".", "",
+          "| | Attack | " + " | ".join(r["fabric_attacks"]["arms"]) + " |",
+          "|---|---|" + "---|" * len(r["fabric_attacks"]["arms"])]
+    for row in r["fabric_attacks"]["rows"]:
+        cells = [o + ("" if q is None or row["id"] == "O0" else f" (q={q})")
+                 for o, q in zip(row["observed"], row["quality_believed"])]
+        L.append(f"| {row['id']} | {row['attack']} | " + " | ".join(cells) + " |")
+    L += ["", "## Censorship at submission", "",
           "| | Case | " + " | ".join(ce["arms"]) + " |", "|---|---|" + "---|" * len(ce["arms"])]
     for row in ce["rows"]:
         L.append(f"| {row['id']} | {row['case']} | " + " | ".join(row["observed"]) + " |")
